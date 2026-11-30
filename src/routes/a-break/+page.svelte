@@ -167,6 +167,16 @@
     currentScreen = screen;
   };
 
+  const resetProgress = (): void => {
+    clearedStages = [];
+    selectedStage = '01';
+    try {
+      localStorage.removeItem(PROGRESS_STORAGE_KEY);
+    } catch {
+      // MEMO: 保存領域が使えなくてもメモリ内の進行状況をリセット
+    }
+  };
+
   $effect(() => {
     if (currentScreen !== 'battle' || !battle || battle.enemy.hp > 0 || battle.player.hp <= 0)
       return;
@@ -234,6 +244,7 @@
           onselect={startStage}
           onhighlight={(stage) => (selectedStage = stage)}
           onback={() => (currentScreen = 'title')}
+          onreset={resetProgress}
         />
       {:else}
         <TitleScreen

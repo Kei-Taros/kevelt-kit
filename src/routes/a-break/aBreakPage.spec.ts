@@ -613,6 +613,31 @@ describe('aBreakPage', () => {
     expect(screen.getByRole('heading', { name: 'STAGE SELECT' })).toBeInTheDocument();
   });
 
+  test('保存済みのクリア状況をリセットした場合、進行記録だけを削除して01を選択状態に戻す', async () => {
+    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(['01', '02', '03']));
+    localStorage.setItem('unrelated', 'keep');
+    render(Page);
+    await finishEntrance();
+    await fireEvent.click(screen.getByRole('button', { name: 'STAGE SELECT' }));
+    await vi.advanceTimersByTimeAsync(800);
+    await fireEvent.focus(screen.getByRole('button', { name: 'STAGE LAST' }));
+    const dialog = screen.getByRole<HTMLDialogElement>('dialog', { hidden: true });
+    // jsdom does not implement the native dialog methods.
+    dialog.showModal = () => (dialog.open = true);
+    dialog.close = () => (dialog.open = false);
+    await fireEvent.click(screen.getByRole('button', { name: 'RESET' }));
+    await fireEvent.click(within(dialog).getByRole('button', { name: 'RESET' }));
+
+    expect(localStorage.getItem(PROGRESS_STORAGE_KEY)).toBeNull();
+    expect(localStorage.getItem('unrelated')).toBe('keep');
+    const firstStage = screen.getByRole('button', { name: 'STAGE 01' });
+    expect(firstStage).toBeEnabled();
+    expect(firstStage).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'STAGE 02' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'STAGE 03' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'STAGE LAST' })).not.toBeInTheDocument();
+  });
+
   test.each([
     { stage: '02', hp: 200, cleared: ['01'] },
     { stage: '03', hp: 250, cleared: ['01', '02'] }

@@ -24,15 +24,15 @@
   }}
 />
 
-{#if open}
-  <button
-    class={styles.backdrop}
-    type="button"
-    aria-label="Close menu"
-    tabindex="-1"
-    onclick={closeMenu}
-  ></button>
-{/if}
+<button
+  class={styles.backdrop}
+  data-open={open ? '' : undefined}
+  aria-hidden={!open}
+  type="button"
+  aria-label="Close menu"
+  tabindex="-1"
+  onclick={closeMenu}
+></button>
 <div class={styles.root} bind:this={menuRoot}>
   <MenuButton
     {open}
@@ -41,7 +41,14 @@
       else open = true;
     }}
   />
-  <nav id="game-navigation" class={styles.panel} aria-label="ゲームメニュー" hidden={!open}>
+  <nav
+    id="game-navigation"
+    class={styles.panel}
+    aria-label="ゲームメニュー"
+    data-open={open ? '' : undefined}
+    aria-hidden={!open}
+    inert={!open}
+  >
     {#if ontitle}
       <button
         type="button"

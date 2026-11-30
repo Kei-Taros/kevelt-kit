@@ -8,17 +8,32 @@ export const root = style({
   zIndex: 4
 });
 
-export const panel = style({
-  position: 'absolute',
-  top: 56,
-  right: 0,
-  width: 180,
+export const panelSurface = style({
   padding: 8,
   border: '1px solid #ffffff40',
   borderRadius: 6,
   background: '#080d10f5',
   boxShadow: '0 8px 24px #0008'
 });
+
+const menuFade = style({
+  opacity: 0,
+  visibility: 'hidden',
+  pointerEvents: 'none',
+  transition: 'opacity 200ms ease, visibility 200ms',
+  selectors: {
+    '&[data-open]': { opacity: 1, visibility: 'visible', pointerEvents: 'auto' }
+  },
+  '@media': { '(prefers-reduced-motion: reduce)': { transition: 'none' } }
+});
+
+export const panel = style([
+  panelSurface,
+  menuFade,
+  { position: 'absolute', top: 56, right: 0, width: 180 }
+]);
+
+export const backdropColor = 'rgba(0, 0, 0, 0.6)';
 
 export const option = style({
   display: 'block',
@@ -41,11 +56,14 @@ export const option = style({
   '@media': { [media.nonSpHover]: { selectors: { '&:hover': { background: '#28313a' } } } }
 });
 
-export const backdrop = style({
-  position: 'absolute',
-  inset: 0,
-  zIndex: 3,
-  border: 0,
-  padding: 0,
-  background: 'rgba(0, 0, 0, 0.6)'
-});
+export const backdrop = style([
+  menuFade,
+  {
+    position: 'absolute',
+    inset: 0,
+    zIndex: 3,
+    border: 0,
+    padding: 0,
+    background: backdropColor
+  }
+]);

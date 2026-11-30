@@ -40,4 +40,4 @@ export const stageList = style([
   }
 ]);
 
-export const stageBack = style([menuBack, menuBackTouchFeedback, { marginTop: '5dvh' }]);
+export const stageBack = style([menuBack, menuBackTouchFeedback, { marginTop: '4dvh' }]);
