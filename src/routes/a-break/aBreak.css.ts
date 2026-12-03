@@ -19,6 +19,27 @@ export const enemyWidth = 'var(--battle-enemy-width, 60dvh)';
 
 const mobileLandscape = `${media.sp} and (orientation: landscape)`;
 const tabletLandscape = `${media.tb} and (orientation: landscape)`;
+const touchLandscape =
+  '(orientation: landscape) and (hover: none) and (pointer: coarse) and (max-height: 1023px)';
+
+export const portraitNotice = style({
+  display: 'none',
+  '@media': {
+    [touchLandscape]: {
+      position: 'fixed',
+      inset: 0,
+      zIndex: 1100,
+      display: 'grid',
+      placeItems: 'center',
+      padding: 24,
+      margin: 0,
+      background: '#000',
+      color: '#fff',
+      fontSize: 'clamp(16px, 3vw, 24px)',
+      textAlign: 'center'
+    }
+  }
+});
 
 export const arena = style({
   position: 'relative',
@@ -30,6 +51,7 @@ export const arena = style({
   color: '#f5f5f2',
   containerType: 'inline-size',
   '@media': {
+    [touchLandscape]: { display: 'none' },
     [media.sp]: {
       vars: {
         '--battle-enemy-width': spBattleLayout.enemy.width,

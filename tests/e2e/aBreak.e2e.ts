@@ -112,3 +112,31 @@ test.describe('A Break  page', () => {
     await expect(page.getByRole('button', { name: 'START', exact: true })).toBeVisible();
   });
 });
+
+test.describe('A Break touch landscape', () => {
+  test.use({ hasTouch: true, reducedMotion: 'reduce' });
+
+  for (const { label, width, height } of [
+    { label: 'SP', width: 390, height: 844 },
+    { label: 'TB', width: 820, height: 1180 }
+  ]) {
+    test(`${label}を対戦中に横向きにした場合、案内を表示し縦向きに戻すと対戦を再開できる`, async ({
+      page
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/a-break');
+      await page.getByRole('button', { name: 'START', exact: true }).tap();
+      const fire = page.getByRole('button', { name: 'FIRE', exact: true });
+      await expect(fire).toBeVisible();
+
+      await page.setViewportSize({ width: height, height: width });
+      const notice = page.getByText('端末を縦向きにしてください', { exact: true });
+      await expect(notice).toBeVisible();
+      await expect(fire).toBeHidden();
+
+      await page.setViewportSize({ width, height });
+      await expect(notice).toBeHidden();
+      await expect(fire).toBeVisible();
+    });
+  }
+});

@@ -222,6 +222,8 @@
 
 <svelte:window oncontextmenu={(event) => event.preventDefault()} />
 
+<p class={styles.portraitNotice} role="status">端末を縦向きにしてください</p>
+
 <section class={styles.arena} inert={entrancePhase !== null}>
   <div
     bind:this={screenContent}
