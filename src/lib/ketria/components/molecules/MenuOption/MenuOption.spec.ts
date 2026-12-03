@@ -1,3 +1,4 @@
+import { media } from '$lib/styles/breakpoints';
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, test, vi } from 'vitest';
 import MenuOption from './MenuOption.svelte';
@@ -41,10 +42,15 @@ describe('MenuOption', () => {
     expect(onhighlight).toHaveBeenCalledTimes(2);
   });
 
-  test('SPでボタンにポインターを乗せた場合、ホバー表示を無効化してクリックを受け付ける', async () => {
+  test.each([
+    { condition: 'SPでボタンにポインターを乗せた場合', query: media.sp },
+    { condition: 'TBでボタンにポインターを乗せた場合', query: media.tb }
+  ])('$condition、強調表示を切り替えずクリックを受け付ける', async ({ query }) => {
     const matchMedia = vi
       .spyOn(window, 'matchMedia')
-      .mockReturnValue({ ...window.matchMedia('(max-width: 767px)'), matches: true });
+      .mockImplementation(
+        (value) => ({ media: value, matches: value === query }) as MediaQueryList
+      );
     try {
       const onhighlight = vi.fn();
       const onclick = vi.fn();

@@ -1,5 +1,6 @@
 import { globalStyle, keyframes, style } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { media } from '$lib/styles/breakpoints';
 
 const mistEffectAppear = keyframes({
@@ -28,12 +29,22 @@ export const levels = style({
   whiteSpace: 'nowrap',
   '@media': {
     [media.sp]: {
-      width: mobileBattleLayout.enemyLevel.rowWidth,
-      gap: mobileBattleLayout.enemyLevel.gap,
-      marginTop: mobileBattleLayout.enemyLevel.marginTop,
+      width: spBattleLayout.enemyLevel.rowWidth,
+      gap: spBattleLayout.enemyLevel.gap,
+      marginTop: spBattleLayout.enemyLevel.marginTop,
       // 右端の列の中心を保つため、幅の差の半列分を右に空ける。
-      marginRight: `calc((100% - ${mobileBattleLayout.enemyLevel.rowWidth}) / 6)`,
-      transform: `translateX(${mobileBattleLayout.enemyLevel.offsetX}px) scale(${mobileBattleLayout.enemyLevel.scale})`,
+      marginRight: `calc((100% - ${spBattleLayout.enemyLevel.rowWidth}) / 6)`,
+      transform: `translateX(${spBattleLayout.enemyLevel.offsetX}px) scale(${spBattleLayout.enemyLevel.scale})`,
+      transformOrigin: 'right top',
+      paddingInline: 0
+    },
+    [media.tb]: {
+      width: tbBattleLayout.enemyLevel.rowWidth,
+      gap: tbBattleLayout.enemyLevel.gap,
+      marginTop: tbBattleLayout.enemyLevel.marginTop,
+      // 右端の列の中心を保つため、幅の差の半列分を右に空ける。
+      marginRight: `calc((100% - ${tbBattleLayout.enemyLevel.rowWidth}) / 6)`,
+      transform: `translateX(${tbBattleLayout.enemyLevel.offsetX}px) scale(${tbBattleLayout.enemyLevel.scale})`,
       transformOrigin: 'right top',
       paddingInline: 0
     }
@@ -45,7 +56,7 @@ export const level = style({
   flexDirection: 'column',
   alignItems: 'center',
   minWidth: 0,
-  '@media': { [media.sp]: { position: 'relative' } }
+  '@media': { [`${media.sp}, ${media.tb}`]: { position: 'relative' } }
 });
 
 export const icon = style({
@@ -57,7 +68,16 @@ export const icon = style({
   aspectRatio: '1',
   transform: 'translateY(-3px)',
   filter: 'drop-shadow(0 1px 5px #000)',
-  '@media': { [media.sp]: { width: mobileBattleLayout.enemyLevel.iconWidth, transform: 'none' } }
+  '@media': {
+    [media.sp]: {
+      width: spBattleLayout.enemyLevel.iconWidth,
+      transform: 'none'
+    },
+    [media.tb]: {
+      width: tbBattleLayout.enemyLevel.iconWidth,
+      transform: 'none'
+    }
+  }
 });
 
 export const mistEffect = style({
@@ -70,10 +90,16 @@ export const mistEffect = style({
   animation: `${mistEffectAppear} 800ms ease-out backwards`,
   '@media': {
     [media.sp]: {
-      top: mobileBattleLayout.enemyLevel.mistTop,
-      left: mobileBattleLayout.enemyLevel.mistLeft,
-      width: mobileBattleLayout.enemyLevel.mistSize,
-      height: mobileBattleLayout.enemyLevel.mistSize
+      top: spBattleLayout.enemyLevel.mistTop,
+      left: spBattleLayout.enemyLevel.mistLeft,
+      width: spBattleLayout.enemyLevel.mistSize,
+      height: spBattleLayout.enemyLevel.mistSize
+    },
+    [media.tb]: {
+      top: tbBattleLayout.enemyLevel.mistTop,
+      left: tbBattleLayout.enemyLevel.mistLeft,
+      width: tbBattleLayout.enemyLevel.mistSize,
+      height: tbBattleLayout.enemyLevel.mistSize
     },
     '(prefers-reduced-motion: reduce)': { animation: 'none', opacity: 1 }
   }

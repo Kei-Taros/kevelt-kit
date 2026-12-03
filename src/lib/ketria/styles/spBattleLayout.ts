@@ -1,4 +1,4 @@
-export const mobileBattleLayout = {
+export const spBattleLayout = {
   screenShakeScale: 2.5,
   screenShakeDuration: 1000,
   arena: {

@@ -1,5 +1,6 @@
 import { style } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { media } from '$lib/styles/breakpoints';
 import { elementColors } from '$lib/ketria/styles/elementColors';
 
@@ -44,12 +45,20 @@ export const badge = style({
   },
   '@media': {
     [media.sp]: {
-      width: mobileBattleLayout.stoneBadge.width,
-      height: mobileBattleLayout.stoneBadge.height,
-      scale: String(mobileBattleLayout.stoneBadge.scale),
+      width: spBattleLayout.stoneBadge.width,
+      height: spBattleLayout.stoneBadge.height,
+      scale: String(spBattleLayout.stoneBadge.scale),
       gap: 0,
-      padding: mobileBattleLayout.stoneBadge.padding,
-      fontSize: mobileBattleLayout.stoneBadge.fontSize
+      padding: spBattleLayout.stoneBadge.padding,
+      fontSize: spBattleLayout.stoneBadge.fontSize
+    },
+    [media.tb]: {
+      width: tbBattleLayout.stoneBadge.width,
+      height: tbBattleLayout.stoneBadge.height,
+      scale: String(tbBattleLayout.stoneBadge.scale),
+      gap: 0,
+      padding: tbBattleLayout.stoneBadge.padding,
+      fontSize: tbBattleLayout.stoneBadge.fontSize
     }
   }
 });
@@ -61,8 +70,12 @@ export const picture = style({
   height: 65,
   '@media': {
     [media.sp]: {
-      width: mobileBattleLayout.stoneBadge.iconSize,
-      height: mobileBattleLayout.stoneBadge.iconSize
+      width: spBattleLayout.stoneBadge.iconSize,
+      height: spBattleLayout.stoneBadge.iconSize
+    },
+    [media.tb]: {
+      width: tbBattleLayout.stoneBadge.iconSize,
+      height: tbBattleLayout.stoneBadge.iconSize
     }
   }
 });
@@ -77,6 +90,11 @@ export const icon = style({
 export const value = style({
   transform: 'translateY(-10px)',
   '@media': {
-    [media.sp]: { transform: `translateY(${mobileBattleLayout.stoneBadge.textOffset}px)` }
+    [media.sp]: {
+      transform: `translateY(${spBattleLayout.stoneBadge.textOffset}px)`
+    },
+    [media.tb]: {
+      transform: `translateY(${tbBattleLayout.stoneBadge.textOffset}px)`
+    }
   }
 });

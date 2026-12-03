@@ -1,6 +1,9 @@
 import { touchPressFeedback } from '$lib/ketria/components/molecules/MenuOption/MenuOption.css';
 import { menuBack, menuBackTouchFeedback } from '$lib/ketria/styles/menuBack.css';
+import { media } from '$lib/styles/breakpoints';
 import { style } from '@vanilla-extract/css';
+
+const shortTablet = `${media.tb} and (max-height: 540px)`;
 
 export const stageSelect = style({
   position: 'absolute',
@@ -9,14 +12,19 @@ export const stageSelect = style({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
-  paddingTop: '13dvh'
+  paddingTop: '13dvh',
+  '@media': {
+    [media.tb]: { overflowY: 'auto', paddingBottom: 'max(12px, env(safe-area-inset-bottom))' },
+    [shortTablet]: { paddingTop: '4dvh' }
+  }
 });
 
 export const stageWordmark = style({
   display: 'block',
   width: 'min(42vw, 30dvh)',
   filter: 'brightness(0) invert(1) drop-shadow(0 3px 5px #0008)',
-  opacity: 0.9
+  opacity: 0.9,
+  '@media': { [shortTablet]: { width: 'min(42vw, 24dvh)' } }
 });
 
 export const stageHeading = style({
@@ -27,7 +35,8 @@ export const stageHeading = style({
   fontWeight: 400,
   letterSpacing: '0.3em',
   color: '#f6f7fa',
-  textShadow: '0 2px 12px #000'
+  textShadow: '0 2px 12px #000',
+  '@media': { [shortTablet]: { margin: '2dvh 0' } }
 });
 
 export const stageList = style([
@@ -36,7 +45,8 @@ export const stageList = style([
     display: 'flex',
     flexDirection: 'column',
     gap: 'clamp(10px, 1.8dvh, 20px)',
-    width: 'min(82vw, 64dvh)'
+    width: 'min(82vw, 64dvh)',
+    '@media': { [shortTablet]: { gap: 4 } }
   }
 ]);
 

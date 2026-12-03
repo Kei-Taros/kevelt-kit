@@ -3,7 +3,7 @@ import { media } from '$lib/styles/breakpoints';
 
 export const track = style({
   boxSizing: 'border-box',
-  height: 'clamp(4px, 0.6cqw, 10px)',
+  height: 'var(--battle-hp-bar-height, clamp(4px, 0.6cqw, 10px))',
   marginTop: '0.7cqw',
   overflow: 'hidden',
   border: '1px solid #ffffff66',

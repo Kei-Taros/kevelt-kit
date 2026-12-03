@@ -1,6 +1,7 @@
 import { createVar, keyframes, style, styleVariants } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
 import { media } from '$lib/styles/breakpoints';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 
 const logAccent = createVar();
 const enterFromLeft = keyframes({
@@ -42,8 +43,13 @@ export const row = style({
   },
   '@media': {
     [media.sp]: {
-      gridTemplateColumns: `${mobileBattleLayout.logRow.turnWidth}px 1px minmax(0, 1fr) 1px ${mobileBattleLayout.logRow.resultWidth}px`,
-      padding: mobileBattleLayout.logRow.padding,
+      gridTemplateColumns: `${spBattleLayout.logRow.turnWidth}px 1px minmax(0, 1fr) 1px ${spBattleLayout.logRow.resultWidth}px`,
+      padding: spBattleLayout.logRow.padding,
+      filter: 'none'
+    },
+    [media.tb]: {
+      gridTemplateColumns: `${tbBattleLayout.logRow.turnWidth}px 1px minmax(0, 1fr) 1px ${tbBattleLayout.logRow.resultWidth}px`,
+      padding: tbBattleLayout.logRow.padding,
       filter: 'none'
     }
   }
@@ -77,7 +83,10 @@ export const turn = style({
   justifyContent: 'center',
   gap: 3,
   fontFamily: "Georgia, 'Times New Roman', serif",
-  '@media': { [media.sp]: { flexDirection: 'row', gap: mobileBattleLayout.logRow.turnGap } }
+  '@media': {
+    [media.sp]: { flexDirection: 'row', gap: spBattleLayout.logRow.turnGap },
+    [media.tb]: { flexDirection: 'row', gap: tbBattleLayout.logRow.turnGap }
+  }
 });
 
 export const turnLabel = style({
@@ -90,7 +99,10 @@ export const turnNumber = style({
   fontSize: 29,
   fontWeight: 600,
   lineHeight: 1,
-  '@media': { [media.sp]: { fontSize: mobileBattleLayout.logRow.turnFontSize } }
+  '@media': {
+    [media.sp]: { fontSize: spBattleLayout.logRow.turnFontSize },
+    [media.tb]: { fontSize: tbBattleLayout.logRow.turnFontSize }
+  }
 });
 
 export const separator = style({
@@ -105,7 +117,8 @@ export const duel = style({
   alignItems: 'center',
   justifyContent: 'center',
   gap: 6,
-  minWidth: 0
+  minWidth: 0,
+  '@media': { [media.tb]: { columnGap: tbBattleLayout.logRow.duelGap } }
 });
 
 export const icon = style({
@@ -116,9 +129,14 @@ export const icon = style({
   filter: 'drop-shadow(0 0 6px #ffffff40)',
   '@media': {
     [media.sp]: {
-      flexBasis: mobileBattleLayout.logRow.iconSize,
-      width: mobileBattleLayout.logRow.iconSize,
-      height: mobileBattleLayout.logRow.iconSize
+      flexBasis: spBattleLayout.logRow.iconSize,
+      width: spBattleLayout.logRow.iconSize,
+      height: spBattleLayout.logRow.iconSize
+    },
+    [media.tb]: {
+      flexBasis: tbBattleLayout.logRow.iconSize,
+      width: tbBattleLayout.logRow.iconSize,
+      height: tbBattleLayout.logRow.iconSize
     }
   }
 });
@@ -162,8 +180,12 @@ export const result = style({
   },
   '@media': {
     [media.sp]: {
-      height: mobileBattleLayout.logRow.damageHeight,
-      fontSize: mobileBattleLayout.logRow.damageFontSize
+      height: spBattleLayout.logRow.damageHeight,
+      fontSize: spBattleLayout.logRow.damageFontSize
+    },
+    [media.tb]: {
+      height: tbBattleLayout.logRow.damageHeight,
+      fontSize: tbBattleLayout.logRow.damageFontSize
     }
   }
 });

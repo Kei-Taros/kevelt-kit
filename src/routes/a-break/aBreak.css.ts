@@ -1,10 +1,15 @@
 import { createVar, globalStyle, keyframes, style } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { backgroundFadeIn } from '$lib/ketria/components/atoms/BattleMessage/BattleMessage.css';
-import { mobileButtonWidth } from '$lib/ketria/components/molecules/ElementOption/ElementOption.css';
+import {
+  mobileButtonWidth,
+  tabletButtonWidth
+} from '$lib/ketria/components/molecules/ElementOption/ElementOption.css';
 import {
   mobileLogHeight,
-  mobileLogTop
+  mobileLogTop,
+  tabletLogTop
 } from '$lib/ketria/components/organisms/BattleLog/BattleLog.css';
 
 import { ULTIMATE_TRANSITION } from '$lib/ketria/constants/stages';
@@ -13,6 +18,7 @@ import { media } from '$lib/styles/breakpoints';
 export const enemyWidth = 'var(--battle-enemy-width, 60dvh)';
 
 const mobileLandscape = `${media.sp} and (orientation: landscape)`;
+const tabletLandscape = `${media.tb} and (orientation: landscape)`;
 
 export const arena = style({
   position: 'relative',
@@ -26,17 +32,35 @@ export const arena = style({
   '@media': {
     [media.sp]: {
       vars: {
-        '--battle-enemy-width': mobileBattleLayout.enemy.width,
-        '--battle-hp-scale': mobileBattleLayout.hp.scale,
-        '--sp-controls-bottom': `calc(${mobileBattleLayout.buttons.bottom}px + env(safe-area-inset-bottom))`,
-        '--sp-side-inset': `max(${mobileBattleLayout.arena.sideInset}px, env(safe-area-inset-left), env(safe-area-inset-right))`
+        '--battle-enemy-width': spBattleLayout.enemy.width,
+        '--battle-hp-scale': spBattleLayout.hp.scale,
+        '--sp-controls-bottom': `calc(${spBattleLayout.buttons.bottom}px + env(safe-area-inset-bottom))`,
+        '--sp-side-inset': `max(${spBattleLayout.arena.sideInset}px, env(safe-area-inset-left), env(safe-area-inset-right))`
+      }
+    },
+    [media.tb]: {
+      vars: {
+        '--battle-enemy-width': tbBattleLayout.enemy.width,
+        '--sp-controls-bottom': `calc(${tbBattleLayout.buttons.bottom}px + env(safe-area-inset-bottom))`,
+        '--sp-side-inset': `max(${tbBattleLayout.arena.sideInset}px, env(safe-area-inset-left), env(safe-area-inset-right))`,
+        '--battle-button-width': tbBattleLayout.buttons.width,
+        '--battle-hp-scale': tbBattleLayout.hp.textScale,
+        '--battle-hp-bar-height': tbBattleLayout.hp.barHeight,
+        '--battle-level-badge-width': tbBattleLayout.playerLevel.width
       }
     },
     [mobileLandscape]: {
       vars: {
-        '--battle-enemy-width': mobileBattleLayout.enemy.landscapeWidth,
-        '--battle-landscape-button-width': mobileBattleLayout.buttons.landscapeWidth,
-        '--battle-landscape-level-badge-width': mobileBattleLayout.playerLevel.landscapeWidth
+        '--battle-enemy-width': spBattleLayout.enemy.landscapeWidth,
+        '--battle-button-width': spBattleLayout.buttons.landscapeWidth,
+        '--battle-level-badge-width': spBattleLayout.playerLevel.landscapeWidth
+      }
+    },
+    [tabletLandscape]: {
+      vars: {
+        '--battle-enemy-width': tbBattleLayout.enemy.landscapeWidth,
+        '--battle-button-width': tbBattleLayout.buttons.landscapeWidth,
+        '--battle-level-badge-width': tbBattleLayout.playerLevel.landscapeWidth
       }
     }
   },
@@ -54,13 +78,17 @@ globalStyle(`html:has(${arena}), body:has(${arena})`, {
   }
 });
 
+globalStyle(`${arena} :is(button, a)`, {
+  '@media': { [media.tb]: { WebkitTapHighlightColor: 'transparent' } }
+});
+
 export const attributeCycle = style({
   position: 'absolute',
   top: 'max(16px, env(safe-area-inset-top))',
   left: 'max(3.5%, env(safe-area-inset-left))',
   width: 'min(11.7cqw, 18dvh)',
   '@media': {
-    [media.sp]: { display: 'none' }
+    [`${media.sp}, ${media.tb}`]: { display: 'none' }
   }
 });
 
@@ -74,14 +102,24 @@ export const enemy = style({
   animation: backgroundFadeIn,
   '@media': {
     [media.sp]: {
-      top: `max(${mobileBattleLayout.enemy.minTop}, calc(${mobileLogTop} + ${mobileLogHeight} + ${mobileBattleLayout.enemy.logGap}px))`,
-      left: mobileBattleLayout.enemy.left,
-      height: mobileBattleLayout.enemy.height
+      top: `max(${spBattleLayout.enemy.minTop}, calc(${mobileLogTop} + ${mobileLogHeight} + ${spBattleLayout.enemy.logGap}px))`,
+      left: spBattleLayout.enemy.left,
+      height: spBattleLayout.enemy.height
+    },
+    [media.tb]: {
+      top: `max(${tbBattleLayout.enemy.minTop}, calc(${tabletLogTop} + ${tbBattleLayout.log.height} + ${tbBattleLayout.enemy.logGap}px))`,
+      left: tbBattleLayout.enemy.left,
+      height: tbBattleLayout.enemy.height
     },
     [mobileLandscape]: {
-      left: mobileBattleLayout.enemy.landscapeLeft,
-      top: `calc(${mobileLogTop} + ${mobileLogHeight} + (${mobileBattleLayout.enemy.landscapeLogGap}px))`,
-      height: mobileBattleLayout.enemy.landscapeHeight
+      left: spBattleLayout.enemy.landscapeLeft,
+      top: `calc(${mobileLogTop} + ${mobileLogHeight} + (${spBattleLayout.enemy.landscapeLogGap}px))`,
+      height: spBattleLayout.enemy.landscapeHeight
+    },
+    [tabletLandscape]: {
+      top: `calc(${tabletLogTop} + ${tbBattleLayout.log.height} + (${tbBattleLayout.enemy.landscapeLogGap}px))`,
+      left: tbBattleLayout.enemy.landscapeLeft,
+      height: tbBattleLayout.enemy.landscapeHeight
     },
     '(prefers-reduced-motion: reduce)': { animation: 'none' }
   }
@@ -104,13 +142,22 @@ export const enemyMove = style({
   transform: 'translate(-50%, -50%)',
   '@media': {
     [media.sp]: {
-      top: mobileBattleLayout.movePreview.top,
-      left: mobileBattleLayout.movePreview.left,
-      width: mobileBattleLayout.movePreview.width
+      top: spBattleLayout.movePreview.top,
+      left: spBattleLayout.movePreview.left,
+      width: spBattleLayout.movePreview.width
+    },
+    [media.tb]: {
+      top: tbBattleLayout.movePreview.top,
+      left: tbBattleLayout.movePreview.left,
+      width: tbBattleLayout.movePreview.width
     },
     [mobileLandscape]: {
-      left: mobileBattleLayout.movePreview.landscapeLeft,
-      top: mobileBattleLayout.movePreview.landscapeTop
+      left: spBattleLayout.movePreview.landscapeLeft,
+      top: spBattleLayout.movePreview.landscapeTop
+    },
+    [tabletLandscape]: {
+      left: tbBattleLayout.movePreview.landscapeLeft,
+      top: tbBattleLayout.movePreview.landscapeTop
     }
   }
 });
@@ -125,12 +172,20 @@ export const movePreview = style({
   transform: 'translate(-50%, -50%)',
   '@media': {
     [media.sp]: {
-      top: mobileBattleLayout.movePreview.top,
-      left: mobileBattleLayout.movePreview.left
+      top: spBattleLayout.movePreview.top,
+      left: spBattleLayout.movePreview.left
+    },
+    [media.tb]: {
+      top: tbBattleLayout.movePreview.top,
+      left: tbBattleLayout.movePreview.left
     },
     [mobileLandscape]: {
-      left: mobileBattleLayout.movePreview.landscapeLeft,
-      top: mobileBattleLayout.movePreview.landscapeTop
+      left: spBattleLayout.movePreview.landscapeLeft,
+      top: spBattleLayout.movePreview.landscapeTop
+    },
+    [tabletLandscape]: {
+      left: tbBattleLayout.movePreview.landscapeLeft,
+      top: tbBattleLayout.movePreview.landscapeTop
     }
   }
 });
@@ -144,14 +199,25 @@ export const battleHint = style({
   transform: 'translate(-50%, -50%)',
   '@media': {
     [media.sp]: {
-      top: mobileBattleLayout.message.top,
+      top: spBattleLayout.message.top,
+      width: 'calc(100% - 2 * var(--sp-side-inset))'
+    },
+    [media.tb]: {
+      top: tbBattleLayout.message.top,
       width: 'calc(100% - 2 * var(--sp-side-inset))'
     },
     [mobileLandscape]: {
       top: 'auto',
       bottom: `calc(var(--sp-controls-bottom) + ${mobileLogHeight})`,
-      left: mobileBattleLayout.enemy.landscapeLeft,
-      width: mobileBattleLayout.message.landscapeWidth,
+      left: spBattleLayout.enemy.landscapeLeft,
+      width: spBattleLayout.message.landscapeWidth,
+      transform: 'translateX(-50%)'
+    },
+    [tabletLandscape]: {
+      top: 'auto',
+      bottom: `calc(var(--sp-controls-bottom) + ${tbBattleLayout.log.landscapeHudOffset})`,
+      left: tbBattleLayout.enemy.landscapeLeft,
+      width: tbBattleLayout.message.landscapeWidth,
       transform: 'translateX(-50%)'
     }
   }
@@ -180,8 +246,12 @@ export const health = style({
   letterSpacing: '0.16em',
   textShadow: '0 2px 6px #000',
   '@media': {
-    [media.sp]: { width: mobileBattleLayout.hp.width },
-    [mobileLandscape]: { width: mobileBattleLayout.hp.landscapeWidth }
+    [media.sp]: { width: spBattleLayout.hp.width },
+    [mobileLandscape]: {
+      width: spBattleLayout.hp.landscapeWidth
+    },
+    [media.tb]: { width: tbBattleLayout.hp.width },
+    [tabletLandscape]: { width: tbBattleLayout.hp.landscapeWidth }
   }
 });
 
@@ -191,11 +261,19 @@ export const playerHealth = style({
   bottom: 'max(350px, env(safe-area-inset-bottom))',
   '@media': {
     [media.sp]: {
-      left: mobileBattleLayout.hp.playerLeft,
-      bottom: `calc(var(--sp-controls-bottom) + ${mobileButtonWidth} + ${mobileBattleLayout.hp.playerGap}px)`,
+      left: spBattleLayout.hp.playerLeft,
+      bottom: `calc(var(--sp-controls-bottom) + ${mobileButtonWidth} + ${spBattleLayout.hp.playerGap}px)`,
       transform: 'translateX(-50%)'
     },
-    [mobileLandscape]: { left: mobileBattleLayout.buttons.landscapeLeft }
+    [media.tb]: {
+      left: tbBattleLayout.hp.playerLeft,
+      bottom: `calc(var(--sp-controls-bottom) + ${tabletButtonWidth} + ${tbBattleLayout.hp.playerGap}px)`,
+      transform: 'translateX(-50%)'
+    },
+    [mobileLandscape]: {
+      left: spBattleLayout.buttons.landscapeLeft
+    },
+    [tabletLandscape]: { left: tbBattleLayout.buttons.landscapeLeft }
   }
 });
 
@@ -205,11 +283,23 @@ export const playerStoneEffectBadge = style({
   left: 'calc(100% + 14px)',
   transform: 'translateY(-50%)',
   '@media': {
-    [media.sp]: { left: `calc(100% + ${mobileBattleLayout.stoneBadge.playerGap}px)` },
+    [media.sp]: {
+      left: `calc(100% + ${spBattleLayout.stoneBadge.playerGap}px)`
+    },
+    [media.tb]: {
+      left: `calc(100% + ${tbBattleLayout.stoneBadge.playerGap}px)`,
+      translate: `${tbBattleLayout.stoneBadge.playerOffsetX}px ${tbBattleLayout.stoneBadge.playerOffsetY}px`
+    },
     [mobileLandscape]: {
       left: 'auto',
       right: 0,
-      top: `calc(100% + ${mobileBattleLayout.stoneBadge.landscapePlayerGap}px)`,
+      top: `calc(100% + ${spBattleLayout.stoneBadge.landscapePlayerGap}px)`,
+      transform: 'none'
+    },
+    [tabletLandscape]: {
+      left: 'auto',
+      right: 0,
+      top: `calc(100% + ${tbBattleLayout.stoneBadge.landscapePlayerGap}px)`,
       transform: 'none'
     }
   }
@@ -221,9 +311,16 @@ export const enemyStoneEffectBadge = style({
   bottom: 0,
   '@media': {
     [media.sp]: {
-      right: `calc(50% + min(${mobileBattleLayout.enemyLevel.iconWidth}, 100%) / 2 + ${mobileBattleLayout.stoneBadge.enemyGap}px)`,
-      bottom: mobileBattleLayout.stoneBadge.enemyBottom,
-      scale: String(1 / mobileBattleLayout.enemyLevel.scale),
+      right: `calc(50% + min(${spBattleLayout.enemyLevel.iconWidth}, 100%) / 2 + ${spBattleLayout.stoneBadge.enemyGap}px)`,
+      bottom: spBattleLayout.stoneBadge.enemyBottom,
+      scale: String(1 / spBattleLayout.enemyLevel.scale),
+      transformOrigin: 'right bottom'
+    },
+    [media.tb]: {
+      right: `calc(50% + min(${tbBattleLayout.enemyLevel.iconWidth}, 100%) / 2 + ${tbBattleLayout.stoneBadge.enemyGap}px)`,
+      bottom: tbBattleLayout.stoneBadge.enemyBottom,
+      translate: `${tbBattleLayout.stoneBadge.enemyOffsetX}px ${tbBattleLayout.stoneBadge.enemyOffsetY}px`,
+      scale: String(1 / tbBattleLayout.enemyLevel.scale),
       transformOrigin: 'right bottom'
     }
   }
@@ -245,8 +342,16 @@ export const enemyHealth = style({
   right: '3.5%',
   '@media': {
     [media.sp]: {
-      top: `calc(${mobileLogTop} + ${mobileLogHeight} + ${mobileBattleLayout.hp.enemyLogGap}px)`,
-      right: `calc(max(${mobileBattleLayout.hp.enemyRight}, env(safe-area-inset-right)) + ${mobileBattleLayout.hp.enemyRightOffset}px)`
+      top: `calc(${mobileLogTop} + ${mobileLogHeight} + ${spBattleLayout.hp.enemyLogGap}px)`,
+      right: `calc(max(${spBattleLayout.hp.enemyRight}, env(safe-area-inset-right)) + ${spBattleLayout.hp.enemyRightOffset}px)`
+    },
+    [media.tb]: {
+      top: `calc(${tabletLogTop} + ${tbBattleLayout.log.height} + ${tbBattleLayout.hp.enemyLogGap}px)`,
+      right: `calc(max(${tbBattleLayout.hp.enemyRight}, env(safe-area-inset-right)) + ${tbBattleLayout.hp.enemyRightOffset}px)`,
+      transform: `translateY(${tbBattleLayout.hp.enemyOffsetY}px)`
+    },
+    [tabletLandscape]: {
+      top: `calc(${tabletLogTop} + ${tbBattleLayout.log.landscapeHudOffset} + ${tbBattleLayout.hp.enemyLogGap}px)`
     }
   }
 });
@@ -259,10 +364,18 @@ export const attributes = style({
   '@media': {
     [media.sp]: {
       top: 'auto',
-      left: mobileBattleLayout.buttons.left,
+      left: spBattleLayout.buttons.left,
       bottom: 'var(--sp-controls-bottom)'
     },
-    [mobileLandscape]: { left: mobileBattleLayout.buttons.landscapeLeft }
+    [media.tb]: {
+      top: 'auto',
+      left: tbBattleLayout.buttons.left,
+      bottom: 'var(--sp-controls-bottom)'
+    },
+    [mobileLandscape]: {
+      left: spBattleLayout.buttons.landscapeLeft
+    },
+    [tabletLandscape]: { left: tbBattleLayout.buttons.landscapeLeft }
   }
 });
 
@@ -386,7 +499,7 @@ const revealCurtain = keyframes({
 export const screenBlackoutOpening = style({
   background: 'transparent',
   '@media': {
-    [media.sp]: {
+    [`${media.sp}, ${media.tb}`]: {
       overflow: 'hidden',
       selectors: {
         '&::before': {
@@ -437,7 +550,7 @@ export const screenContentReveal = style({
   maskImage: `radial-gradient(circle at center, #000 calc(${revealRadius} - 20%), transparent calc(${revealRadius} + 20%))`,
   animation: `${revealScreen} 700ms ease-out both`,
   '@media': {
-    [media.sp]: {
+    [`${media.sp}, ${media.tb}`]: {
       maskImage: 'none',
       animation: `${revealScreenBrightness} 700ms ease-out both`
     },
@@ -467,9 +580,13 @@ const shakeOnVictory = keyframes({
 });
 
 export const victoryShake = style({
-  vars: { [shakeScale]: String(mobileBattleLayout.screenShakeScale) },
-  animation: `${shakeOnVictory} ${mobileBattleLayout.screenShakeDuration}ms linear`,
+  vars: { [shakeScale]: String(spBattleLayout.screenShakeScale) },
+  animation: `${shakeOnVictory} ${spBattleLayout.screenShakeDuration}ms linear`,
   '@media': {
+    [media.tb]: {
+      vars: { [shakeScale]: String(tbBattleLayout.screenShakeScale) },
+      animationDuration: `${tbBattleLayout.screenShakeDuration}ms`
+    },
     '(prefers-reduced-motion: reduce)': { animation: 'none' }
   }
 });
@@ -492,7 +609,7 @@ export const matchResultFlash = style({
   background: '#fff',
   animation: `${flashOnMatchResult} 200ms ease-out both`,
   '@media': {
-    [media.sp]: { animation: `${mobileMatchResultFlash} 650ms ease-out both` },
+    [`${media.sp}, ${media.tb}`]: { animation: `${mobileMatchResultFlash} 650ms ease-out both` },
     '(prefers-reduced-motion: reduce)': { display: 'none' }
   }
 });

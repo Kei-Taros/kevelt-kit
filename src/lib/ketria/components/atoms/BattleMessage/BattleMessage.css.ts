@@ -1,5 +1,6 @@
 import { createVar, fallbackVar, keyframes, style } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { media } from '$lib/styles/breakpoints';
 
 const backgroundReveal = { delay: 1000, duration: 900 } as const;
@@ -82,9 +83,14 @@ export const message = style({
   },
   '@media': {
     [media.sp]: {
-      height: mobileBattleLayout.message.height,
-      fontSize: mobileBattleLayout.message.fontSize,
-      letterSpacing: mobileBattleLayout.message.letterSpacing
+      height: spBattleLayout.message.height,
+      fontSize: spBattleLayout.message.fontSize,
+      letterSpacing: spBattleLayout.message.letterSpacing
+    },
+    [media.tb]: {
+      height: tbBattleLayout.message.height,
+      fontSize: tbBattleLayout.message.fontSize,
+      letterSpacing: tbBattleLayout.message.letterSpacing
     },
     '(prefers-reduced-motion: reduce)': {
       selectors: {

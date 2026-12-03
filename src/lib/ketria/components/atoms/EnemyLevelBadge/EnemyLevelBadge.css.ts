@@ -1,5 +1,6 @@
 import { createVar, style, styleVariants } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { media } from '$lib/styles/breakpoints';
 import { elementColors } from '$lib/ketria/styles/elementColors';
 
@@ -45,10 +46,16 @@ export const badge = style({
   },
   '@media': {
     [media.sp]: {
-      width: mobileBattleLayout.enemyLevel.width,
-      marginTop: mobileBattleLayout.enemyLevel.badgeOffset,
-      padding: mobileBattleLayout.enemyLevel.padding,
-      fontSize: mobileBattleLayout.enemyLevel.fontSize
+      width: spBattleLayout.enemyLevel.width,
+      marginTop: spBattleLayout.enemyLevel.badgeOffset,
+      padding: spBattleLayout.enemyLevel.padding,
+      fontSize: spBattleLayout.enemyLevel.fontSize
+    },
+    [media.tb]: {
+      width: tbBattleLayout.enemyLevel.width,
+      marginTop: tbBattleLayout.enemyLevel.badgeOffset,
+      padding: tbBattleLayout.enemyLevel.padding,
+      fontSize: tbBattleLayout.enemyLevel.fontSize
     }
   }
 });

@@ -1,8 +1,10 @@
 import { createVar, globalStyle, keyframes, style, styleVariants } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { media } from '$lib/styles/breakpoints';
 
-export const mobileButtonWidth = `var(--battle-landscape-button-width, ${mobileBattleLayout.buttons.width})`;
+export const mobileButtonWidth = `var(--battle-button-width, ${spBattleLayout.buttons.width})`;
+export const tabletButtonWidth = `var(--battle-button-width, ${tbBattleLayout.buttons.width})`;
 
 const sealAppear = keyframes({
   from: { opacity: 0, filter: 'blur(8px)' },
@@ -64,6 +66,7 @@ export const button = style({
       }
     },
     [media.sp]: { width: mobileButtonWidth },
+    [media.tb]: { width: tabletButtonWidth },
     '(prefers-reduced-motion: reduce)': {
       selectors: {
         '&:hover:not(:disabled):not([data-level-zero]):not([data-sealed]), &:focus-visible:not(:disabled):not([data-level-zero]):not([data-sealed])':
@@ -114,6 +117,7 @@ export const ripple = style({
   animation: `${rippleExpand} 700ms ease-out forwards`,
   '@media': {
     [media.sp]: { width: mobileButtonWidth },
+    [media.tb]: { width: tabletButtonWidth },
     '(prefers-reduced-motion: reduce)': { animation: 'none', opacity: 0 }
   }
 });
@@ -192,7 +196,10 @@ export const cycle = style({
       }
     },
     [media.sp]: {
-      translate: `${mobileBattleLayout.playerLevel.previewOffsetX}px ${mobileBattleLayout.playerLevel.previewOffsetY}px`
+      translate: `${spBattleLayout.playerLevel.previewOffsetX}px ${spBattleLayout.playerLevel.previewOffsetY}px`
+    },
+    [media.tb]: {
+      translate: `${tbBattleLayout.playerLevel.previewOffsetX}px ${tbBattleLayout.playerLevel.previewOffsetY}px`
     },
     '(prefers-reduced-motion: reduce)': { transition: 'none' }
   }
@@ -244,8 +251,12 @@ export const level = style({
   },
   '@media': {
     [media.sp]: {
-      right: mobileBattleLayout.playerLevel.rightOffset,
-      bottom: mobileBattleLayout.playerLevel.bottomOffset
+      right: spBattleLayout.playerLevel.rightOffset,
+      bottom: spBattleLayout.playerLevel.bottomOffset
+    },
+    [media.tb]: {
+      right: tbBattleLayout.playerLevel.rightOffset,
+      bottom: tbBattleLayout.playerLevel.bottomOffset
     }
   }
 });

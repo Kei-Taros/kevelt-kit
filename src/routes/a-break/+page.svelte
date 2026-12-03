@@ -37,10 +37,15 @@
   } from '$lib/ketria/game/stageProgress';
   import { parseBattleSession, SESSION_STORAGE_KEY } from '$lib/ketria/game/battleSession';
   import { BATTLE_MESSAGES } from '$lib/ketria/constants/battleMessages';
-  import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+  import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+  import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
+  import { media } from '$lib/styles/breakpoints';
   import { STAGE_03_LOW_HP, STAGE_04_LOW_HP, STAGE_IDS } from '$lib/ketria/constants/stages';
 
-  const screenShakeDuration = () => mobileBattleLayout.screenShakeDuration;
+  const screenShakeDuration = () =>
+    window.matchMedia?.(media.tb).matches
+      ? tbBattleLayout.screenShakeDuration
+      : spBattleLayout.screenShakeDuration;
 
   let currentScreen = $state<'title' | 'stages' | 'battle' | 'ending'>('title');
   let selectedStage = $state<StageId>('01');

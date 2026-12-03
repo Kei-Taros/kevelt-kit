@@ -1,5 +1,6 @@
 import { createVar, style } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { media } from '$lib/styles/breakpoints';
 
 const borderColor = createVar();
@@ -44,11 +45,18 @@ export const button = style({
   },
   '@media': {
     [media.sp]: {
-      minWidth: mobileBattleLayout.battleAction.minWidth,
-      height: mobileBattleLayout.battleAction.height,
-      fontSize: mobileBattleLayout.battleAction.fontSize,
-      gap: mobileBattleLayout.battleAction.gap,
-      paddingInline: mobileBattleLayout.battleAction.paddingInline
+      minWidth: spBattleLayout.battleAction.minWidth,
+      height: spBattleLayout.battleAction.height,
+      fontSize: spBattleLayout.battleAction.fontSize,
+      gap: spBattleLayout.battleAction.gap,
+      paddingInline: spBattleLayout.battleAction.paddingInline
+    },
+    [media.tb]: {
+      minWidth: tbBattleLayout.battleAction.minWidth,
+      height: tbBattleLayout.battleAction.height,
+      fontSize: tbBattleLayout.battleAction.fontSize,
+      gap: tbBattleLayout.battleAction.gap,
+      paddingInline: tbBattleLayout.battleAction.paddingInline
     },
     [media.nonSpHover]: {
       selectors: {

@@ -1,11 +1,16 @@
 import { keyframes, style } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { media } from '$lib/styles/breakpoints';
 
-export const mobileLogHeight = mobileBattleLayout.log.height;
-export const mobileLogTop = `calc(max(16px, env(safe-area-inset-top)) + ${mobileBattleLayout.log.topOffset}px)`;
+export const mobileLogHeight = spBattleLayout.log.height;
+export const mobileLogTop = `calc(max(16px, env(safe-area-inset-top)) + ${spBattleLayout.log.topOffset}px)`;
+export const tabletLogTop = `calc(max(16px, env(safe-area-inset-top)) + ${tbBattleLayout.log.topOffset}px)`;
 const panelRadius = 18;
-export const mobileTraceClipRadius = Math.max(0, panelRadius - mobileBattleLayout.log.borderWidth);
+export const traceClip = style({
+  rx: Math.max(0, panelRadius - spBattleLayout.log.borderWidth),
+  '@media': { [media.tb]: { rx: Math.max(0, panelRadius - tbBattleLayout.log.borderWidth) } }
+});
 
 const orbitBorder = keyframes({
   from: { strokeDashoffset: 'calc(-1 * var(--segment-position))' },
@@ -40,15 +45,27 @@ export const panel = style({
   },
   '@media': {
     [media.sp]: {
-      left: `max(${mobileBattleLayout.log.leftInset}px, env(safe-area-inset-left))`,
-      right: `max(${mobileBattleLayout.log.rightInset}px, env(safe-area-inset-right))`,
+      left: `max(${spBattleLayout.log.leftInset}px, env(safe-area-inset-left))`,
+      right: `max(${spBattleLayout.log.rightInset}px, env(safe-area-inset-right))`,
       top: mobileLogTop,
       bottom: 'auto',
       width: 'auto',
       height: mobileLogHeight,
-      borderWidth: mobileBattleLayout.log.borderWidth,
+      borderWidth: spBattleLayout.log.borderWidth,
       boxShadow: '0 12px 36px #000b',
-      padding: mobileBattleLayout.log.padding,
+      padding: spBattleLayout.log.padding,
+      selectors: { '&::before': { display: 'none' } }
+    },
+    [media.tb]: {
+      left: `max(${tbBattleLayout.log.leftInset}, env(safe-area-inset-left))`,
+      right: `max(${tbBattleLayout.log.rightInset}, env(safe-area-inset-right))`,
+      top: tabletLogTop,
+      bottom: 'auto',
+      width: 'auto',
+      height: tbBattleLayout.log.height,
+      borderWidth: tbBattleLayout.log.borderWidth,
+      boxShadow: '0 12px 36px #000b',
+      padding: tbBattleLayout.log.padding,
       selectors: { '&::before': { display: 'none' } }
     }
   }
@@ -65,13 +82,13 @@ export const borderTrace = style({
   pointerEvents: 'none',
   filter: 'drop-shadow(0 0 4px #aaf5ff) drop-shadow(0 0 2px #63e4ff)',
   '@media': {
-    [media.sp]: { filter: 'none' }
+    [`${media.sp}, ${media.tb}`]: { filter: 'none' }
   }
 });
 
 export const borderTraceGroup = style({
   '@media': {
-    [media.sp]: { clipPath: 'var(--log-trace-clip)' }
+    [`${media.sp}, ${media.tb}`]: { clipPath: 'var(--log-trace-clip)' }
   }
 });
 
@@ -103,9 +120,16 @@ export const list = style({
   scrollbarWidth: 'thin',
   '@media': {
     [media.sp]: {
-      gridAutoRows: mobileBattleLayout.log.rowHeight,
-      gap: mobileBattleLayout.log.rowGap,
-      padding: mobileBattleLayout.log.listPadding,
+      gridAutoRows: spBattleLayout.log.rowHeight,
+      gap: spBattleLayout.log.rowGap,
+      padding: spBattleLayout.log.listPadding,
+      scrollbarWidth: 'none',
+      overscrollBehaviorY: 'contain'
+    },
+    [media.tb]: {
+      gridAutoRows: tbBattleLayout.log.rowHeight,
+      gap: tbBattleLayout.log.rowGap,
+      padding: tbBattleLayout.log.listPadding,
       scrollbarWidth: 'none',
       overscrollBehaviorY: 'contain'
     }
