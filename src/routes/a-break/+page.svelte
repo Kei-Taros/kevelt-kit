@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount, tick } from 'svelte';
   import { afterNavigate, beforeNavigate } from '$app/navigation';
+  import { resolve } from '$app/paths';
   import { fade } from 'svelte/transition';
   import {
     BattleBackground,
@@ -222,7 +223,10 @@
 
 <svelte:window oncontextmenu={(event) => event.preventDefault()} />
 
-<p class={styles.portraitNotice} role="status">端末を縦向きにしてください</p>
+<div class={styles.portraitNotice}>
+  <p class={styles.portraitNoticeText} role="status">端末を縦向きにしてください</p>
+  <a class={styles.portraitNoticeHome} href={resolve('/(home)')}>HOME</a>
+</div>
 
 <section class={styles.arena} inert={entrancePhase !== null}>
   <div

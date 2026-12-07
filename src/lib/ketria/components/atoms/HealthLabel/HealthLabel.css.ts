@@ -1,3 +1,5 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
+import { media } from '$lib/styles/breakpoints';
 import { style } from '@vanilla-extract/css';
 
 export const container = style({
@@ -7,7 +9,8 @@ export const container = style({
   fontVariantNumeric: 'tabular-nums',
   transition: 'color 200ms ease-out, text-shadow 200ms ease-out',
   '@media': {
-    '(prefers-reduced-motion: reduce)': { transition: 'none' }
+    '(prefers-reduced-motion: reduce)': { transition: 'none' },
+    [media.pcs]: { gap: pcsBattleLayout.hp.labelGap }
   }
 });
 

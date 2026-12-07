@@ -1,3 +1,4 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { style } from '@vanilla-extract/css';
 import { media } from '$lib/styles/breakpoints';
 
@@ -5,7 +6,8 @@ export const root = style({
   position: 'absolute',
   top: 'max(16px, env(safe-area-inset-top))',
   right: 'max(3.5%, env(safe-area-inset-right))',
-  zIndex: 4
+  zIndex: 4,
+  '@media': { [media.pcs]: { top: pcsBattleLayout.menu.top, right: pcsBattleLayout.menu.right } }
 });
 
 export const panelSurface = style({
@@ -30,7 +32,19 @@ const menuFade = style({
 export const panel = style([
   panelSurface,
   menuFade,
-  { position: 'absolute', top: 56, right: 0, width: 180 }
+  {
+    position: 'absolute',
+    top: 56,
+    right: 0,
+    width: 180,
+    '@media': {
+      [media.pcs]: {
+        top: pcsBattleLayout.menu.panelTop,
+        right: pcsBattleLayout.menu.panelRight,
+        width: pcsBattleLayout.menu.panelWidth
+      }
+    }
+  }
 ]);
 
 export const backdropColor = 'rgba(0, 0, 0, 0.6)';
@@ -53,7 +67,16 @@ export const option = style({
   selectors: {
     '&:focus-visible': { outline: '2px solid #e6f5ff', outlineOffset: -2 }
   },
-  '@media': { [media.nonSpHover]: { selectors: { '&:hover': { background: '#28313a' } } } }
+  '@media': {
+    [media.nonSpHover]: { selectors: { '&:hover': { background: '#28313a' } } },
+    [media.pcs]: {
+      width: pcsBattleLayout.menu.optionWidth,
+      padding: pcsBattleLayout.menu.optionPadding,
+      borderRadius: pcsBattleLayout.menu.optionBorderRadius,
+      fontSize: pcsBattleLayout.menu.optionFontSize,
+      lineHeight: pcsBattleLayout.menu.optionLineHeight
+    }
+  }
 });
 
 export const backdrop = style([

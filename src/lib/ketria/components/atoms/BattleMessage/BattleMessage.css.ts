@@ -1,3 +1,4 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { createVar, fallbackVar, keyframes, style } from '@vanilla-extract/css';
 import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
 import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
@@ -97,6 +98,14 @@ export const message = style({
         '&::before': { animation: 'none' },
         '&::after': { animation: 'none', opacity: 0.24 }
       }
+    },
+    [media.pcs]: {
+      width: pcsBattleLayout.message.width,
+      height: pcsBattleLayout.message.height,
+      margin: pcsBattleLayout.message.margin,
+      fontSize: pcsBattleLayout.message.fontSize,
+      lineHeight: pcsBattleLayout.message.lineHeight,
+      letterSpacing: pcsBattleLayout.message.letterSpacing
     }
   }
 });

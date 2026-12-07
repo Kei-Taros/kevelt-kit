@@ -1,3 +1,5 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
+import { media } from '$lib/styles/breakpoints';
 import { style, styleVariants } from '@vanilla-extract/css';
 import { elementColors } from '$lib/ketria/styles/elementColors';
 
@@ -5,7 +7,13 @@ export const container = style({
   position: 'relative',
   isolation: 'isolate',
   width: '100%',
-  height: '100%'
+  height: '100%',
+  '@media': {
+    [media.pcs]: {
+      width: pcsBattleLayout.enemyMove.containerWidth,
+      height: pcsBattleLayout.enemyMove.containerHeight
+    }
+  }
 });
 
 export const containerVariants = styleVariants({
@@ -25,7 +33,8 @@ export const ring = style({
   inset: 0,
   zIndex: 1,
   opacity: 0.8,
-  pointerEvents: 'none'
+  pointerEvents: 'none',
+  '@media': { [media.pcs]: { inset: pcsBattleLayout.enemyMove.ringInset } }
 });
 
 export const icon = style({
@@ -37,7 +46,15 @@ export const icon = style({
   height: '72%',
   transform: 'translate(-50%, -50%)',
   opacity: 0.9,
-  pointerEvents: 'none'
+  pointerEvents: 'none',
+  '@media': {
+    [media.pcs]: {
+      top: pcsBattleLayout.enemyMove.iconTop,
+      left: pcsBattleLayout.enemyMove.iconLeft,
+      width: pcsBattleLayout.enemyMove.iconWidth,
+      height: pcsBattleLayout.enemyMove.iconHeight
+    }
+  }
 });
 
 export const iconVariants = styleVariants({

@@ -1,3 +1,4 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { createVar, keyframes, style, styleVariants } from '@vanilla-extract/css';
 import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
 import { media } from '$lib/styles/breakpoints';
@@ -51,6 +52,13 @@ export const row = style({
       gridTemplateColumns: `${tbBattleLayout.logRow.turnWidth}px 1px minmax(0, 1fr) 1px ${tbBattleLayout.logRow.resultWidth}px`,
       padding: tbBattleLayout.logRow.padding,
       filter: 'none'
+    },
+    [media.pcs]: {
+      gridTemplateColumns: pcsBattleLayout.logRow.gridTemplateColumns,
+      columnGap: pcsBattleLayout.logRow.columnGap,
+      minHeight: pcsBattleLayout.logRow.minHeight,
+      height: pcsBattleLayout.logRow.height,
+      padding: pcsBattleLayout.logRow.padding
     }
   }
 });
@@ -85,14 +93,21 @@ export const turn = style({
   fontFamily: "Georgia, 'Times New Roman', serif",
   '@media': {
     [media.sp]: { flexDirection: 'row', gap: spBattleLayout.logRow.turnGap },
-    [media.tb]: { flexDirection: 'row', gap: tbBattleLayout.logRow.turnGap }
+    [media.tb]: { flexDirection: 'row', gap: tbBattleLayout.logRow.turnGap },
+    [media.pcs]: { gap: pcsBattleLayout.logRow.turnGap }
   }
 });
 
 export const turnLabel = style({
   fontSize: 11,
   fontWeight: 600,
-  letterSpacing: '0.04em'
+  letterSpacing: '0.04em',
+  '@media': {
+    [media.pcs]: {
+      fontSize: pcsBattleLayout.logRow.turnLabelFontSize,
+      letterSpacing: pcsBattleLayout.logRow.turnLabelLetterSpacing
+    }
+  }
 });
 
 export const turnNumber = style({
@@ -101,7 +116,11 @@ export const turnNumber = style({
   lineHeight: 1,
   '@media': {
     [media.sp]: { fontSize: spBattleLayout.logRow.turnFontSize },
-    [media.tb]: { fontSize: tbBattleLayout.logRow.turnFontSize }
+    [media.tb]: { fontSize: tbBattleLayout.logRow.turnFontSize },
+    [media.pcs]: {
+      fontSize: pcsBattleLayout.logRow.turnNumberFontSize,
+      lineHeight: pcsBattleLayout.logRow.turnNumberLineHeight
+    }
   }
 });
 
@@ -109,7 +128,13 @@ export const separator = style({
   width: 1,
   height: '70%',
   background: 'linear-gradient(180deg, #d7e7f500, #d7e7f5d9 50%, #d7e7f500)',
-  boxShadow: '0 0 6px #d7e7f533'
+  boxShadow: '0 0 6px #d7e7f533',
+  '@media': {
+    [media.pcs]: {
+      width: pcsBattleLayout.logRow.separatorWidth,
+      height: pcsBattleLayout.logRow.separatorHeight
+    }
+  }
 });
 
 export const duel = style({
@@ -118,7 +143,13 @@ export const duel = style({
   justifyContent: 'center',
   gap: 6,
   minWidth: 0,
-  '@media': { [media.tb]: { columnGap: tbBattleLayout.logRow.duelGap } }
+  '@media': {
+    [media.tb]: { columnGap: tbBattleLayout.logRow.duelGap },
+    [media.pcs]: {
+      gap: pcsBattleLayout.logRow.duelGap,
+      minWidth: pcsBattleLayout.logRow.duelMinWidth
+    }
+  }
 });
 
 export const icon = style({
@@ -137,6 +168,15 @@ export const icon = style({
       flexBasis: tbBattleLayout.logRow.iconSize,
       width: tbBattleLayout.logRow.iconSize,
       height: tbBattleLayout.logRow.iconSize
+    },
+    [media.pcs]: {
+      flexBasis: pcsBattleLayout.logRow.iconWidth,
+      flexShrink: 1,
+      minWidth: 0,
+      width: pcsBattleLayout.logRow.iconWidth,
+      height: 'auto',
+      maxHeight: pcsBattleLayout.logRow.iconHeight,
+      aspectRatio: '1'
     }
   }
 });
@@ -145,7 +185,8 @@ export const vs = style({
   fontFamily: "Georgia, 'Times New Roman', serif",
   fontSize: 14,
   fontWeight: 600,
-  textShadow: '0 1px 3px #000'
+  textShadow: '0 1px 3px #000',
+  '@media': { [media.pcs]: { fontSize: pcsBattleLayout.logRow.vsFontSize } }
 });
 
 export const resultArea = style({
@@ -186,6 +227,13 @@ export const result = style({
     [media.tb]: {
       height: tbBattleLayout.logRow.damageHeight,
       fontSize: tbBattleLayout.logRow.damageFontSize
+    },
+    [media.pcs]: {
+      width: pcsBattleLayout.logRow.resultWidth,
+      justifySelf: 'end',
+      translate: `${pcsBattleLayout.logRow.resultOffsetX}px`,
+      height: pcsBattleLayout.logRow.resultHeight,
+      fontSize: pcsBattleLayout.logRow.resultFontSize
     }
   }
 });

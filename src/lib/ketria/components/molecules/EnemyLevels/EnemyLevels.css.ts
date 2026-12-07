@@ -1,3 +1,4 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { globalStyle, keyframes, style } from '@vanilla-extract/css';
 import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
 import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
@@ -47,6 +48,17 @@ export const levels = style({
       transform: `translateX(${tbBattleLayout.enemyLevel.offsetX}px) scale(${tbBattleLayout.enemyLevel.scale})`,
       transformOrigin: 'right top',
       paddingInline: 0
+    },
+    [media.pcs]: {
+      gridTemplateColumns: pcsBattleLayout.enemyLevel.rowGridTemplateColumns,
+      gap: pcsBattleLayout.enemyLevel.rowGap,
+      width: pcsBattleLayout.enemyLevel.rowWidth,
+      marginTop: pcsBattleLayout.enemyLevel.rowMarginTop,
+      marginRight: pcsBattleLayout.enemyLevel.rowMarginRight,
+      marginLeft: pcsBattleLayout.enemyLevel.rowMarginLeft,
+      paddingInline: pcsBattleLayout.enemyLevel.rowPaddingInline,
+      fontSize: pcsBattleLayout.enemyLevel.rowFontSize,
+      letterSpacing: pcsBattleLayout.enemyLevel.rowLetterSpacing
     }
   }
 });
@@ -56,7 +68,10 @@ export const level = style({
   flexDirection: 'column',
   alignItems: 'center',
   minWidth: 0,
-  '@media': { [`${media.sp}, ${media.tb}`]: { position: 'relative' } }
+  '@media': {
+    [`${media.sp}, ${media.tb}`]: { position: 'relative' },
+    [media.pcs]: { minWidth: pcsBattleLayout.enemyLevel.columnMinWidth }
+  }
 });
 
 export const icon = style({
@@ -76,6 +91,11 @@ export const icon = style({
     [media.tb]: {
       width: tbBattleLayout.enemyLevel.iconWidth,
       transform: 'none'
+    },
+    [media.pcs]: {
+      width: pcsBattleLayout.enemyLevel.iconWidth,
+      maxWidth: pcsBattleLayout.enemyLevel.iconMaxWidth,
+      aspectRatio: pcsBattleLayout.enemyLevel.iconAspectRatio
     }
   }
 });
@@ -101,7 +121,13 @@ export const mistEffect = style({
       width: tbBattleLayout.enemyLevel.mistSize,
       height: tbBattleLayout.enemyLevel.mistSize
     },
-    '(prefers-reduced-motion: reduce)': { animation: 'none', opacity: 1 }
+    '(prefers-reduced-motion: reduce)': { animation: 'none', opacity: 1 },
+    [media.pcs]: {
+      top: pcsBattleLayout.enemyLevel.mistTop,
+      left: pcsBattleLayout.enemyLevel.mistLeft,
+      width: pcsBattleLayout.enemyLevel.mistWidth,
+      height: pcsBattleLayout.enemyLevel.mistHeight
+    }
   }
 });
 

@@ -124,6 +124,13 @@ test.describe('A Break  page', () => {
 test.describe('A Break touch landscape', () => {
   test.use({ hasTouch: true, reducedMotion: 'reduce' });
 
+  test('横画面でHOMEを押した場合、サイトのホームに戻る', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto('/a-break');
+    await page.getByRole('link', { name: 'HOME', exact: true }).tap({ timeout: 5000 });
+    await expect(page).toHaveURL(/\/$/);
+  });
+
   for (const { label, width, height } of [
     { label: 'SP', width: 390, height: 844 },
     { label: 'TB', width: 820, height: 1180 }
@@ -153,6 +160,7 @@ for (const { width, height } of [
   { width: 1536, height: 791 },
   { width: 1440, height: 900 },
   { width: 1280, height: 720 },
+  { width: 1280, height: 639 },
   { width: 1024, height: 600 }
 ]) {
   test(`${width}×${height}で半減効果中の場合、バッジとHP表示がバトルテキストと属性ボタンの間に収まる`, async ({
@@ -193,8 +201,8 @@ for (const { width, height } of [
     const messageBox = (await message.boundingBox())!;
     const buttonsBox = (await buttons.boundingBox())!;
     expect(badgeBox.y - (messageBox.y + messageBox.height)).toBeGreaterThanOrEqual(12);
-    expect(badgeBox.y + badgeBox.height).toBeLessThan(buttonsBox.y);
+    expect(buttonsBox.y - (badgeBox.y + badgeBox.height)).toBeGreaterThanOrEqual(7);
     expect(healthBox.y).toBeGreaterThanOrEqual(messageBox.y + messageBox.height);
-    expect(buttonsBox.y - (healthBox.y + healthBox.height)).toBeCloseTo(72, 0);
+    expect(buttonsBox.y - (healthBox.y + healthBox.height)).toBeCloseTo(width <= 1280 ? 22 : 72, 0);
   });
 }

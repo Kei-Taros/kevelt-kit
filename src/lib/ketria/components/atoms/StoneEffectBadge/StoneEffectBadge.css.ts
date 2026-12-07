@@ -1,3 +1,4 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { style } from '@vanilla-extract/css';
 import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
 import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
@@ -59,6 +60,15 @@ export const badge = style({
       gap: 0,
       padding: tbBattleLayout.stoneBadge.padding,
       fontSize: tbBattleLayout.stoneBadge.fontSize
+    },
+    [media.pcs]: {
+      gap: pcsBattleLayout.stoneBadge.gap,
+      width: pcsBattleLayout.stoneBadge.width,
+      height: pcsBattleLayout.stoneBadge.height,
+      padding: pcsBattleLayout.stoneBadge.padding,
+      fontSize: pcsBattleLayout.stoneBadge.fontSize,
+      letterSpacing: pcsBattleLayout.stoneBadge.letterSpacing,
+      lineHeight: pcsBattleLayout.stoneBadge.lineHeight
     }
   }
 });
@@ -76,6 +86,10 @@ export const picture = style({
     [media.tb]: {
       width: tbBattleLayout.stoneBadge.iconSize,
       height: tbBattleLayout.stoneBadge.iconSize
+    },
+    [media.pcs]: {
+      width: pcsBattleLayout.stoneBadge.pictureWidth,
+      height: pcsBattleLayout.stoneBadge.pictureHeight
     }
   }
 });
@@ -84,7 +98,13 @@ export const icon = style({
   display: 'block',
   width: '100%',
   height: '100%',
-  objectFit: 'contain'
+  objectFit: 'contain',
+  '@media': {
+    [media.pcs]: {
+      width: pcsBattleLayout.stoneBadge.iconWidth,
+      height: pcsBattleLayout.stoneBadge.iconHeight
+    }
+  }
 });
 
 export const value = style({

@@ -1,3 +1,4 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { keyframes, style } from '@vanilla-extract/css';
 import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
 import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
@@ -68,6 +69,14 @@ export const panel = style({
       boxShadow: '0 12px 36px #000b',
       padding: tbBattleLayout.log.padding,
       selectors: { '&::before': { display: 'none' } }
+    },
+    [media.pcs]: {
+      bottom: pcsBattleLayout.log.bottom,
+      left: pcsBattleLayout.log.left,
+      width: pcsBattleLayout.log.width,
+      height: pcsBattleLayout.log.height,
+      padding: pcsBattleLayout.log.padding,
+      borderRadius: pcsBattleLayout.log.borderRadius
     }
   }
 });
@@ -83,7 +92,12 @@ export const borderTrace = style({
   pointerEvents: 'none',
   filter: 'drop-shadow(0 0 4px #aaf5ff) drop-shadow(0 0 2px #63e4ff)',
   '@media': {
-    [`${media.sp}, ${media.tb}`]: { filter: 'none' }
+    [`${media.sp}, ${media.tb}`]: { filter: 'none' },
+    [media.pcs]: {
+      inset: pcsBattleLayout.log.traceInset,
+      width: pcsBattleLayout.log.traceWidth,
+      height: pcsBattleLayout.log.traceHeight
+    }
   }
 });
 
@@ -133,6 +147,13 @@ export const list = style({
       padding: tbBattleLayout.log.listPadding,
       scrollbarWidth: 'none',
       overscrollBehaviorY: 'contain'
+    },
+    [media.pcs]: {
+      gridAutoRows: pcsBattleLayout.log.listGridAutoRows,
+      gap: pcsBattleLayout.log.listGap,
+      minHeight: pcsBattleLayout.log.listMinHeight,
+      margin: pcsBattleLayout.log.listMargin,
+      padding: pcsBattleLayout.log.listPadding
     }
   }
 });

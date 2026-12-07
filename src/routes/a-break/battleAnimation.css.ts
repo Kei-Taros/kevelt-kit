@@ -1,3 +1,4 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { globalStyle, keyframes, style } from '@vanilla-extract/css';
 import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
@@ -76,6 +77,12 @@ export const previewMove = style({
       vars: {
         '--battle-preview-width': tbBattleLayout.movePreview.buttonWidth,
         '--battle-preview-overlap': tbBattleLayout.movePreview.overlap
+      }
+    },
+    [media.pcs]: {
+      vars: {
+        '--battle-preview-width': pcsBattleLayout.movePreview.buttonWidth,
+        '--battle-preview-overlap': pcsBattleLayout.movePreview.overlap
       }
     },
     '(prefers-reduced-motion: reduce)': { animation: 'none' }
@@ -200,7 +207,13 @@ export const previewSparks = style({
   '@media': {
     [media.sp]: { width: spBattleLayout.movePreview.sparksWidth },
     [media.tb]: { width: tbBattleLayout.movePreview.sparksWidth },
-    '(prefers-reduced-motion: reduce)': { animation: 'none' }
+    '(prefers-reduced-motion: reduce)': { animation: 'none' },
+    [media.pcs]: {
+      top: pcsBattleLayout.movePreview.sparksTop,
+      left: pcsBattleLayout.movePreview.sparksLeft,
+      width: pcsBattleLayout.movePreview.sparksWidth,
+      aspectRatio: pcsBattleLayout.movePreview.sparksAspectRatio
+    }
   }
 });
 

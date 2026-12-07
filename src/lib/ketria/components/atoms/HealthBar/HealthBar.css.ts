@@ -1,3 +1,4 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { createVar, fallbackVar, style, styleVariants } from '@vanilla-extract/css';
 import { media } from '$lib/styles/breakpoints';
 
@@ -8,7 +9,14 @@ export const track = style({
   overflow: 'hidden',
   border: '1px solid #ffffff66',
   borderRadius: '999px',
-  background: '#070b0e99'
+  background: '#070b0e99',
+  '@media': {
+    [media.pcs]: {
+      height: pcsBattleLayout.hp.barHeight,
+      marginTop: pcsBattleLayout.hp.barMarginTop,
+      borderRadius: pcsBattleLayout.hp.barBorderRadius
+    }
+  }
 });
 
 const fillDuration = createVar();

@@ -1,3 +1,4 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { createVar, globalStyle, keyframes, style } from '@vanilla-extract/css';
 import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
 import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
@@ -14,6 +15,7 @@ import {
 
 import { ULTIMATE_TRANSITION } from '$lib/ketria/constants/stages';
 import { media } from '$lib/styles/breakpoints';
+import { menuBack, menuBackTouchFeedback } from '$lib/ketria/styles/menuBack.css';
 
 export const enemyWidth = 'var(--battle-enemy-width, 60dvh)';
 
@@ -30,7 +32,9 @@ export const portraitNotice = style({
       inset: 0,
       zIndex: 1100,
       display: 'grid',
-      placeItems: 'center',
+      placeContent: 'center',
+      justifyItems: 'center',
+      gap: 20,
       padding: 24,
       margin: 0,
       background: '#000',
@@ -41,11 +45,23 @@ export const portraitNotice = style({
   }
 });
 
+export const portraitNoticeText = style({ margin: 0 });
+
+export const portraitNoticeHome = style([
+  menuBack,
+  menuBackTouchFeedback,
+  {
+    border: '1px solid #d3dde5',
+    borderRadius: 4,
+    textDecoration: 'none'
+  }
+]);
+
 export const arena = style({
   position: 'relative',
   isolation: 'isolate',
   width: '100%',
-  height: '100vh',
+  height: 'var(--pcs-arena-height, 100vh)',
   overflow: 'hidden',
   background: '#000',
   color: '#f5f5f2',
@@ -59,6 +75,23 @@ export const arena = style({
   },
   '@media': {
     [touchLandscape]: { display: 'none' },
+    [media.pcs]: {
+      width: pcsBattleLayout.arena.width,
+      vars: {
+        '--pcs-arena-height': pcsBattleLayout.arena.height,
+        '--pcs-arena-dynamic-height': pcsBattleLayout.arena.dynamicHeight,
+        '--battle-enemy-width': pcsBattleLayout.enemy.width,
+        '--desktop-hp-button-gap': pcsBattleLayout.hp.buttonGap,
+        '--desktop-hp-space': pcsBattleLayout.hp.reservedHeight,
+        '--desktop-controls-bottom': pcsBattleLayout.buttons.bottom,
+        '--desktop-button-width': pcsBattleLayout.buttons.width,
+        '--pcs-message-top': pcsBattleLayout.message.top,
+        '--pcs-message-height': pcsBattleLayout.message.height,
+        '--pcs-stone-badge-height': pcsBattleLayout.stoneBadge.height,
+        '--pcs-log-right': `calc(${pcsBattleLayout.log.left} + ${pcsBattleLayout.log.width})`,
+        '--pcs-button-gap': pcsBattleLayout.buttons.selectorGap
+      }
+    },
     [media.sp]: {
       vars: {
         '--battle-enemy-width': spBattleLayout.enemy.width,
@@ -94,7 +127,7 @@ export const arena = style({
     }
   },
   '@supports': {
-    '(height: 100dvh)': { height: '100dvh' }
+    '(height: 100dvh)': { height: 'var(--pcs-arena-dynamic-height, 100dvh)' }
   }
 });
 
@@ -117,7 +150,12 @@ export const attributeCycle = style({
   left: 'max(3.5%, env(safe-area-inset-left))',
   width: 'min(11.7cqw, 18dvh)',
   '@media': {
-    [`${media.sp}, ${media.tb}`]: { display: 'none' }
+    [`${media.sp}, ${media.tb}`]: { display: 'none' },
+    [media.pcs]: {
+      top: pcsBattleLayout.attributeCycle.top,
+      left: pcsBattleLayout.attributeCycle.left,
+      width: pcsBattleLayout.attributeCycle.width
+    }
   }
 });
 
@@ -150,7 +188,12 @@ export const enemy = style({
       left: tbBattleLayout.enemy.landscapeLeft,
       height: tbBattleLayout.enemy.landscapeHeight
     },
-    '(prefers-reduced-motion: reduce)': { animation: 'none' }
+    '(prefers-reduced-motion: reduce)': { animation: 'none' },
+    [media.pcs]: {
+      top: pcsBattleLayout.enemy.top,
+      left: pcsBattleLayout.enemy.left,
+      height: pcsBattleLayout.enemy.height
+    }
   }
 });
 
@@ -187,6 +230,12 @@ export const enemyMove = style({
     [tabletLandscape]: {
       left: tbBattleLayout.movePreview.landscapeLeft,
       top: tbBattleLayout.movePreview.landscapeTop
+    },
+    [media.pcs]: {
+      top: pcsBattleLayout.enemyMove.top,
+      left: pcsBattleLayout.enemyMove.left,
+      width: pcsBattleLayout.enemyMove.width,
+      aspectRatio: pcsBattleLayout.enemyMove.aspectRatio
     }
   }
 });
@@ -215,7 +264,8 @@ export const movePreview = style({
     [tabletLandscape]: {
       left: tbBattleLayout.movePreview.landscapeLeft,
       top: tbBattleLayout.movePreview.landscapeTop
-    }
+    },
+    [media.pcs]: { top: pcsBattleLayout.movePreview.top, left: pcsBattleLayout.movePreview.left }
   }
 });
 
@@ -248,6 +298,11 @@ export const battleHint = style({
       left: tbBattleLayout.enemy.landscapeLeft,
       width: tbBattleLayout.message.landscapeWidth,
       transform: 'translateX(-50%)'
+    },
+    [media.pcs]: {
+      top: 'var(--pcs-message-top)',
+      left: pcsBattleLayout.message.left,
+      width: pcsBattleLayout.message.frameWidth
     }
   }
 });
@@ -280,7 +335,13 @@ export const health = style({
       width: spBattleLayout.hp.landscapeWidth
     },
     [media.tb]: { width: tbBattleLayout.hp.width },
-    [tabletLandscape]: { width: tbBattleLayout.hp.landscapeWidth }
+    [tabletLandscape]: { width: tbBattleLayout.hp.landscapeWidth },
+    [media.pcs]: {
+      top: pcsBattleLayout.hp.top,
+      width: pcsBattleLayout.hp.width,
+      fontSize: pcsBattleLayout.hp.fontSize,
+      letterSpacing: pcsBattleLayout.hp.letterSpacing
+    }
   }
 });
 
@@ -305,7 +366,12 @@ export const playerHealth = style({
     [mobileLandscape]: {
       left: spBattleLayout.buttons.landscapeLeft
     },
-    [tabletLandscape]: { left: tbBattleLayout.buttons.landscapeLeft }
+    [tabletLandscape]: { left: tbBattleLayout.buttons.landscapeLeft },
+    [media.pcs]: {
+      left: pcsBattleLayout.hp.playerLeft,
+      top: pcsBattleLayout.hp.playerTop,
+      bottom: `calc(100% - ${pcsBattleLayout.buttons.top} + var(--desktop-hp-button-gap))`
+    }
   }
 });
 
@@ -336,6 +402,10 @@ export const playerStoneEffectBadge = style({
       right: 0,
       top: `calc(100% + ${tbBattleLayout.stoneBadge.landscapePlayerGap}px)`,
       transform: 'none'
+    },
+    [media.pcs]: {
+      top: pcsBattleLayout.stoneBadge.playerTop,
+      left: pcsBattleLayout.stoneBadge.playerLeft
     }
   }
 });
@@ -357,6 +427,10 @@ export const enemyStoneEffectBadge = style({
       translate: `${tbBattleLayout.stoneBadge.enemyOffsetX}px ${tbBattleLayout.stoneBadge.enemyOffsetY}px`,
       scale: String(1 / tbBattleLayout.enemyLevel.scale),
       transformOrigin: 'right bottom'
+    },
+    [media.pcs]: {
+      right: pcsBattleLayout.stoneBadge.enemyRight,
+      bottom: pcsBattleLayout.stoneBadge.enemyBottom
     }
   }
 });
@@ -387,7 +461,8 @@ export const enemyHealth = style({
     },
     [tabletLandscape]: {
       top: `calc(${tabletLogTop} + ${tbBattleLayout.log.landscapeHudOffset} + ${tbBattleLayout.hp.enemyLogGap}px)`
-    }
+    },
+    [media.pcs]: { right: pcsBattleLayout.hp.enemyRight }
   }
 });
 
@@ -410,7 +485,8 @@ export const attributes = style({
     [mobileLandscape]: {
       left: spBattleLayout.buttons.landscapeLeft
     },
-    [tabletLandscape]: { left: tbBattleLayout.buttons.landscapeLeft }
+    [tabletLandscape]: { left: tbBattleLayout.buttons.landscapeLeft },
+    [media.pcs]: { top: pcsBattleLayout.buttons.top, left: pcsBattleLayout.buttons.left }
   }
 });
 

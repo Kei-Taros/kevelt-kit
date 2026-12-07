@@ -1,3 +1,4 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { createVar, style, styleVariants } from '@vanilla-extract/css';
 import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
 import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
@@ -56,6 +57,13 @@ export const badge = style({
       marginTop: tbBattleLayout.enemyLevel.badgeOffset,
       padding: tbBattleLayout.enemyLevel.padding,
       fontSize: tbBattleLayout.enemyLevel.fontSize
+    },
+    [media.pcs]: {
+      width: pcsBattleLayout.enemyLevel.badgeWidth,
+      marginTop: pcsBattleLayout.enemyLevel.badgeMarginTop,
+      padding: pcsBattleLayout.enemyLevel.badgePadding,
+      fontSize: pcsBattleLayout.enemyLevel.badgeFontSize,
+      lineHeight: pcsBattleLayout.enemyLevel.badgeLineHeight
     }
   }
 });
@@ -78,5 +86,6 @@ export const levelZero = style({
 export const digit = style({
   display: 'inline-block',
   width: '1ch',
-  textAlign: 'center'
+  textAlign: 'center',
+  '@media': { [media.pcs]: { width: pcsBattleLayout.enemyLevel.digitWidth } }
 });
