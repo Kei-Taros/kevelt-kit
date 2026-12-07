@@ -1,8 +1,11 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { createVar, globalStyle, keyframes, style, styleVariants } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { media } from '$lib/styles/breakpoints';
 
-export const mobileButtonWidth = `var(--battle-landscape-button-width, ${mobileBattleLayout.buttons.width})`;
+export const mobileButtonWidth = `var(--battle-button-width, ${spBattleLayout.buttons.width})`;
+export const tabletButtonWidth = `var(--battle-button-width, ${tbBattleLayout.buttons.width})`;
 
 const sealAppear = keyframes({
   from: { opacity: 0, filter: 'blur(8px)' },
@@ -35,7 +38,7 @@ export const button = style({
   position: 'relative',
   display: 'grid',
   placeItems: 'center',
-  width: 'min(15.6cqw, 27dvh)',
+  width: 'var(--desktop-button-width, min(15.6cqw, 27dvh))',
   aspectRatio: '1',
   padding: 0,
   overflow: 'hidden',
@@ -64,6 +67,12 @@ export const button = style({
       }
     },
     [media.sp]: { width: mobileButtonWidth },
+    [media.tb]: { width: tabletButtonWidth },
+    [media.pcs]: {
+      aspectRatio: pcsBattleLayout.buttons.aspectRatio,
+      padding: pcsBattleLayout.buttons.padding,
+      borderRadius: pcsBattleLayout.buttons.borderRadius
+    },
     '(prefers-reduced-motion: reduce)': {
       selectors: {
         '&:hover:not(:disabled):not([data-level-zero]):not([data-sealed]), &:focus-visible:not(:disabled):not([data-level-zero]):not([data-sealed])':
@@ -104,7 +113,7 @@ export const ripple = style({
   top: 0,
   left: '50%',
   zIndex: 0,
-  width: 'min(15.6cqw, 27dvh)',
+  width: 'var(--desktop-button-width, min(15.6cqw, 27dvh))',
   aspectRatio: '1',
   boxSizing: 'border-box',
   border: `3px solid ${rippleColor}`,
@@ -114,6 +123,11 @@ export const ripple = style({
   animation: `${rippleExpand} 700ms ease-out forwards`,
   '@media': {
     [media.sp]: { width: mobileButtonWidth },
+    [media.tb]: { width: tabletButtonWidth },
+    [media.pcs]: {
+      aspectRatio: pcsBattleLayout.buttons.aspectRatio,
+      borderRadius: pcsBattleLayout.buttons.borderRadius
+    },
     '(prefers-reduced-motion: reduce)': { animation: 'none', opacity: 0 }
   }
 });
@@ -157,12 +171,17 @@ export const icon = style({
           }
       }
     },
-    '(prefers-reduced-motion: reduce)': { transition: 'none' }
+    '(prefers-reduced-motion: reduce)': { transition: 'none' },
+    [media.pcs]: {
+      width: pcsBattleLayout.buttons.iconWidth,
+      height: pcsBattleLayout.buttons.iconHeight
+    }
   }
 });
 
 export const fireIcon = style({
-  height: '100%'
+  height: '100%',
+  '@media': { [media.pcs]: { height: pcsBattleLayout.buttons.fireIconHeight } }
 });
 
 export const cycle = style({
@@ -192,9 +211,17 @@ export const cycle = style({
       }
     },
     [media.sp]: {
-      translate: `${mobileBattleLayout.playerLevel.previewOffsetX}px ${mobileBattleLayout.playerLevel.previewOffsetY}px`
+      translate: `${spBattleLayout.playerLevel.previewOffsetX}px ${spBattleLayout.playerLevel.previewOffsetY}px`
     },
-    '(prefers-reduced-motion: reduce)': { transition: 'none' }
+    [media.tb]: {
+      translate: `${tbBattleLayout.playerLevel.previewOffsetX}px ${tbBattleLayout.playerLevel.previewOffsetY}px`
+    },
+    '(prefers-reduced-motion: reduce)': { transition: 'none' },
+    [media.pcs]: {
+      inset: pcsBattleLayout.buttons.cycleInset,
+      width: pcsBattleLayout.buttons.cycleWidth,
+      height: pcsBattleLayout.buttons.cycleHeight
+    }
   }
 });
 
@@ -225,7 +252,11 @@ export const cycleImage = style({
           }
       }
     },
-    '(prefers-reduced-motion: reduce)': { transition: 'none' }
+    '(prefers-reduced-motion: reduce)': { transition: 'none' },
+    [media.pcs]: {
+      width: pcsBattleLayout.buttons.cycleImageWidth,
+      height: pcsBattleLayout.buttons.cycleImageHeight
+    }
   }
 });
 
@@ -244,8 +275,18 @@ export const level = style({
   },
   '@media': {
     [media.sp]: {
-      right: mobileBattleLayout.playerLevel.rightOffset,
-      bottom: mobileBattleLayout.playerLevel.bottomOffset
+      right: spBattleLayout.playerLevel.rightOffset,
+      bottom: spBattleLayout.playerLevel.bottomOffset
+    },
+    [media.tb]: {
+      right: tbBattleLayout.playerLevel.rightOffset,
+      bottom: tbBattleLayout.playerLevel.bottomOffset
+    },
+    [media.pcs]: {
+      right: pcsBattleLayout.playerLevel.positionRight,
+      bottom: pcsBattleLayout.playerLevel.positionBottom,
+      padding: pcsBattleLayout.playerLevel.positionPadding,
+      borderRadius: pcsBattleLayout.playerLevel.positionBorderRadius
     }
   }
 });
@@ -261,7 +302,13 @@ export const sealEffect = style({
   pointerEvents: 'none',
   animation: `${sealAppear} 800ms ease-out backwards`,
   '@media': {
-    '(prefers-reduced-motion: reduce)': { animation: 'none' }
+    '(prefers-reduced-motion: reduce)': { animation: 'none' },
+    [media.pcs]: {
+      top: pcsBattleLayout.buttons.sealTop,
+      left: pcsBattleLayout.buttons.sealLeft,
+      width: pcsBattleLayout.buttons.sealWidth,
+      aspectRatio: pcsBattleLayout.buttons.sealAspectRatio
+    }
   }
 });
 

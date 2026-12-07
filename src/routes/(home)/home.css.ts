@@ -7,6 +7,10 @@ export const page = style({
   overflowX: 'hidden'
 });
 
+globalStyle(`html:has(.${page})`, {
+  overscrollBehaviorY: 'none'
+});
+
 export const headerRow = style({
   display: 'flex',
   alignItems: 'center',
@@ -39,6 +43,8 @@ export const openingOverlay = style({
   position: 'fixed',
   inset: 0,
   zIndex: 9999,
+  display: 'grid',
+  placeItems: 'center',
   background: colors.background.secondary,
   opacity: 1,
   transition: 'opacity 1000ms ease',
@@ -53,12 +59,14 @@ export const openingFadeOut = style({
 });
 
 export const openingVideo = style({
-  position: 'absolute',
-  inset: 0,
-  width: '100%',
-  height: '100%',
+  width: 'min(100%, 100vh)',
+  height: 'auto',
+  aspectRatio: '1 / 1',
   objectFit: 'contain',
-  display: 'block'
+  display: 'block',
+  '@supports': {
+    '(height: 100dvh)': { width: 'min(100%, 100dvh)' }
+  }
 });
 
 /* Hero View */

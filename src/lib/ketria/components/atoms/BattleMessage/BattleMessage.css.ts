@@ -1,5 +1,7 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { createVar, fallbackVar, keyframes, style } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { media } from '$lib/styles/breakpoints';
 
 const backgroundReveal = { delay: 1000, duration: 900 } as const;
@@ -82,15 +84,28 @@ export const message = style({
   },
   '@media': {
     [media.sp]: {
-      height: mobileBattleLayout.message.height,
-      fontSize: mobileBattleLayout.message.fontSize,
-      letterSpacing: mobileBattleLayout.message.letterSpacing
+      height: spBattleLayout.message.height,
+      fontSize: spBattleLayout.message.fontSize,
+      letterSpacing: spBattleLayout.message.letterSpacing
+    },
+    [media.tb]: {
+      height: tbBattleLayout.message.height,
+      fontSize: tbBattleLayout.message.fontSize,
+      letterSpacing: tbBattleLayout.message.letterSpacing
     },
     '(prefers-reduced-motion: reduce)': {
       selectors: {
         '&::before': { animation: 'none' },
         '&::after': { animation: 'none', opacity: 0.24 }
       }
+    },
+    [media.pcs]: {
+      width: pcsBattleLayout.message.width,
+      height: pcsBattleLayout.message.height,
+      margin: pcsBattleLayout.message.margin,
+      fontSize: pcsBattleLayout.message.fontSize,
+      lineHeight: pcsBattleLayout.message.lineHeight,
+      letterSpacing: pcsBattleLayout.message.letterSpacing
     }
   }
 });

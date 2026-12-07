@@ -274,7 +274,7 @@
   const setupGridReveal = () => {
     if (!sectionGridEl) return () => {};
 
-    const threshold = window.matchMedia(media.sp).matches ? 0.15 : 0.45;
+    const threshold = window.matchMedia(media.sp).matches ? 0.14 : 0.45;
 
     const gridObserver = new IntersectionObserver(
       ([entry]) => {

@@ -14,12 +14,14 @@ export const menuBack = style({
   selectors: {
     '&:focus-visible': { outline: '1px solid #ffb061', outlineOffset: 4 }
   },
-  '@media': { [media.nonSpHover]: { selectors: { '&:hover': { color: '#ffb061' } } } }
+  '@media': {
+    ['(width > 1023px) and (hover: hover)']: { selectors: { '&:hover': { color: '#ffb061' } } }
+  }
 });
 
 export const menuBackTouchFeedback = style({
   '@media': {
-    [media.sp]: {
+    [`${media.sp}, ${media.tb}`]: {
       WebkitTapHighlightColor: 'transparent',
       selectors: {
         '&:active, &[data-touch-pressed]': { color: '#ffb061' }

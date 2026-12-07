@@ -35,7 +35,7 @@ export const button = style({
     '&:focus-visible': { outline: '1px solid #ffb061', outlineOffset: 4 }
   },
   '@media': {
-    [media.nonSpHover]: {
+    ['(width > 1023px) and (hover: hover)']: {
       selectors: {
         '&:hover:not(:disabled)': { color: '#ffcd96', textShadow: '0 0 14px #ff8c36aa' }
       }
@@ -84,16 +84,16 @@ const highlightedLine = {
 const touchButton = `.${touchPressFeedback} .${button}`;
 const touchHighlight = `${touchButton}:enabled:is(:active, :focus-visible, [data-touch-pressed])`;
 const selected = `.${active}`;
-const selectedOnSp = `${selected}:not(.${touchPressFeedback} *)`;
+const selectedOutsideTouchMenu = `${selected}:not(.${touchPressFeedback} *)`;
 
 globalStyle(touchButton, {
   '@media': { [media.sp]: { WebkitTapHighlightColor: 'transparent' } }
 });
 
 for (const [selector, mediaQuery] of [
-  [selected, `not all and ${media.sp}`],
-  [selectedOnSp, media.sp],
-  [touchHighlight, media.sp]
+  [selected, '(width > 1023px)'],
+  [selectedOutsideTouchMenu, `${media.sp}, ${media.tb}`],
+  [touchHighlight, `${media.sp}, ${media.tb}`]
 ]) {
   globalStyle(selector, { '@media': { [mediaQuery]: { background: highlightedBackground } } });
   globalStyle(`${selector}::before`, {

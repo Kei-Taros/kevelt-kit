@@ -1,5 +1,7 @@
 # KeveltKit
 
+[KeveltKit](https://keveltkit.com/)
+
 KeveltKit は、SvelteKit × TypeScript をベースに開発しました。
 
 シンプルなデザインと設計を軸に、ストレスなく閲覧できるサイトを目指しています。
@@ -40,7 +42,13 @@ src/
 │   │   └── templates/
 │   ├── styles/
 │   ├── types/
-│   └── constants/
+│   ├── constants/
+│   └── ketria/
+│       ├── components/
+│       ├── constants/
+│       ├── game/
+│       ├── styles/
+│       └── types/
 │
 ├── routes/
 │

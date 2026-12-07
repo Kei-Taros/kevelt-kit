@@ -1,5 +1,7 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { createVar, style } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { media } from '$lib/styles/breakpoints';
 
 const borderColor = createVar();
@@ -44,11 +46,18 @@ export const button = style({
   },
   '@media': {
     [media.sp]: {
-      minWidth: mobileBattleLayout.battleAction.minWidth,
-      height: mobileBattleLayout.battleAction.height,
-      fontSize: mobileBattleLayout.battleAction.fontSize,
-      gap: mobileBattleLayout.battleAction.gap,
-      paddingInline: mobileBattleLayout.battleAction.paddingInline
+      minWidth: spBattleLayout.battleAction.minWidth,
+      height: spBattleLayout.battleAction.height,
+      fontSize: spBattleLayout.battleAction.fontSize,
+      gap: spBattleLayout.battleAction.gap,
+      paddingInline: spBattleLayout.battleAction.paddingInline
+    },
+    [media.tb]: {
+      minWidth: tbBattleLayout.battleAction.minWidth,
+      height: tbBattleLayout.battleAction.height,
+      fontSize: tbBattleLayout.battleAction.fontSize,
+      gap: tbBattleLayout.battleAction.gap,
+      paddingInline: tbBattleLayout.battleAction.paddingInline
     },
     [media.nonSpHover]: {
       selectors: {
@@ -62,6 +71,15 @@ export const button = style({
           boxShadow: '0 0 0 1px #061622aa, 0 0 22px #ffb06155, inset 0 0 16px #ffb06112'
         }
       }
+    },
+    [media.pcs]: {
+      gap: pcsBattleLayout.battleAction.gap,
+      minWidth: pcsBattleLayout.battleAction.minWidth,
+      height: pcsBattleLayout.battleAction.height,
+      padding: pcsBattleLayout.battleAction.padding,
+      borderRadius: pcsBattleLayout.battleAction.borderRadius,
+      fontSize: pcsBattleLayout.battleAction.fontSize,
+      letterSpacing: pcsBattleLayout.battleAction.letterSpacing
     }
   }
 });
@@ -81,6 +99,10 @@ export const diamond = style({
           boxShadow: '0 0 8px #ffb061aa'
         }
       }
+    },
+    [media.pcs]: {
+      width: pcsBattleLayout.battleAction.diamondWidth,
+      height: pcsBattleLayout.battleAction.diamondHeight
     }
   }
 });
@@ -99,6 +121,10 @@ export const arrow = style({
           textShadow: '0 1px 2px #241100, 0 0 6px #ffb061aa'
         }
       }
+    },
+    [media.pcs]: {
+      fontSize: pcsBattleLayout.battleAction.arrowFontSize,
+      lineHeight: pcsBattleLayout.battleAction.arrowLineHeight
     }
   }
 });

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount, tick } from 'svelte';
   import { afterNavigate, beforeNavigate } from '$app/navigation';
+  import { resolve } from '$app/paths';
   import { fade } from 'svelte/transition';
   import {
     BattleBackground,
@@ -37,10 +38,15 @@
   } from '$lib/ketria/game/stageProgress';
   import { parseBattleSession, SESSION_STORAGE_KEY } from '$lib/ketria/game/battleSession';
   import { BATTLE_MESSAGES } from '$lib/ketria/constants/battleMessages';
-  import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+  import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+  import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
+  import { media } from '$lib/styles/breakpoints';
   import { STAGE_03_LOW_HP, STAGE_04_LOW_HP, STAGE_IDS } from '$lib/ketria/constants/stages';
 
-  const screenShakeDuration = () => mobileBattleLayout.screenShakeDuration;
+  const screenShakeDuration = () =>
+    window.matchMedia?.(media.tb).matches
+      ? tbBattleLayout.screenShakeDuration
+      : spBattleLayout.screenShakeDuration;
 
   let currentScreen = $state<'title' | 'stages' | 'battle' | 'ending'>('title');
   let selectedStage = $state<StageId>('01');
@@ -167,6 +173,16 @@
     currentScreen = screen;
   };
 
+  const resetProgress = (): void => {
+    clearedStages = [];
+    selectedStage = '01';
+    try {
+      localStorage.removeItem(PROGRESS_STORAGE_KEY);
+    } catch {
+      // MEMO: 保存領域が使えなくてもメモリ内の進行状況をリセット
+    }
+  };
+
   $effect(() => {
     if (currentScreen !== 'battle' || !battle || battle.enemy.hp > 0 || battle.player.hp <= 0)
       return;
@@ -207,6 +223,11 @@
 
 <svelte:window oncontextmenu={(event) => event.preventDefault()} />
 
+<div class={styles.portraitNotice}>
+  <p class={styles.portraitNoticeText} role="status">端末を縦向きにしてください</p>
+  <a class={styles.portraitNoticeHome} href={resolve('/(home)')}>HOME</a>
+</div>
+
 <section class={styles.arena} inert={entrancePhase !== null}>
   <div
     bind:this={screenContent}
@@ -234,6 +255,7 @@
           onselect={startStage}
           onhighlight={(stage) => (selectedStage = stage)}
           onback={() => (currentScreen = 'title')}
+          onreset={resetProgress}
         />
       {:else}
         <TitleScreen

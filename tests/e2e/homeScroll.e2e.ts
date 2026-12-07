@@ -160,6 +160,7 @@ for (const device of [
       for (let i = 0; i < 8; i += 1) await scrollStep();
       await expect.poll(() => coverScale(page)).toBeGreaterThan(device.unlockScale - 0.1);
       expect(await heroSize(page)).toEqual(initialSize);
+      await expect(page.locator('html')).toHaveCSS('overscroll-behavior-y', 'none');
 
       if (touch) {
         await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });

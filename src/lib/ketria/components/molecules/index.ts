@@ -5,3 +5,4 @@ export { default as ElementOption } from './ElementOption/ElementOption.svelte';
 export { default as GameMenu } from './GameMenu/GameMenu.svelte';
 export { default as BattleLogRow } from './BattleLogRow/BattleLogRow.svelte';
 export { default as MenuOption } from './MenuOption/MenuOption.svelte';
+export { default as StageResetDialog } from './StageResetDialog/StageResetDialog.svelte';

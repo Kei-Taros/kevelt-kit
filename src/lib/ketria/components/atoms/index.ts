@@ -9,6 +9,8 @@ export { default as LevelBadge } from './LevelBadge/LevelBadge.svelte';
 export { default as MenuButton } from './MenuButton/MenuButton.svelte';
 export { default as BattleBackground } from './BattleBackground/BattleBackground.svelte';
 export { default as EnemyImage } from './EnemyImage/EnemyImage.svelte';
+export { default as EnemyRingTrace } from './EnemyImage/EnemyRingTrace.svelte';
+export { default as StoneLightburstEffects } from './EnemyImage/StoneLightburstEffects.svelte';
 export { default as StoneEffectBadge } from './StoneEffectBadge/StoneEffectBadge.svelte';
 export { default as MistEffect } from './MistEffect/MistEffect.svelte';
 export { default as BattleActionButton } from './BattleActionButton/BattleActionButton.svelte';

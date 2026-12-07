@@ -1,6 +1,6 @@
 <script lang="ts">
   import { fade } from 'svelte/transition';
-  import { MenuOption } from '$lib/ketria/components/molecules';
+  import { MenuOption, StageResetDialog } from '$lib/ketria/components/molecules';
   import type { StageId } from '$lib/ketria/types/stage.types';
   import * as styles from './StageSelect.css';
 
@@ -11,6 +11,7 @@
     onselect?: (stage: StageId) => void;
     onhighlight?: (stage: StageId) => void;
     onback?: () => void;
+    onreset?: () => void;
   }
 
   let {
@@ -19,7 +20,8 @@
     disabledStages = [],
     onselect,
     onhighlight,
-    onback
+    onback,
+    onreset
   }: Props = $props();
   let backTouchPressed = $state(false);
 </script>
@@ -58,4 +60,5 @@
   >
     BACK
   </button>
+  <StageResetDialog {onreset} />
 </div>

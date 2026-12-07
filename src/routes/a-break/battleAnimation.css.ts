@@ -1,7 +1,9 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { globalStyle, keyframes, style } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
-import { container, ring } from '$lib/ketria/components/molecules/EnemyMove/EnemyMove.css';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
 import { media } from '$lib/styles/breakpoints';
+import { container, ring } from '$lib/ketria/components/molecules/EnemyMove/EnemyMove.css';
 
 const previewWidth = 'var(--battle-preview-width, min(36cqw, 42dvh))';
 const previewOverlap = 'var(--battle-preview-overlap, 70px)';
@@ -67,8 +69,20 @@ export const previewMove = style({
   '@media': {
     [media.sp]: {
       vars: {
-        '--battle-preview-width': mobileBattleLayout.movePreview.buttonWidth,
-        '--battle-preview-overlap': mobileBattleLayout.movePreview.overlap
+        '--battle-preview-width': spBattleLayout.movePreview.buttonWidth,
+        '--battle-preview-overlap': spBattleLayout.movePreview.overlap
+      }
+    },
+    [media.tb]: {
+      vars: {
+        '--battle-preview-width': tbBattleLayout.movePreview.buttonWidth,
+        '--battle-preview-overlap': tbBattleLayout.movePreview.overlap
+      }
+    },
+    [media.pcs]: {
+      vars: {
+        '--battle-preview-width': pcsBattleLayout.movePreview.buttonWidth,
+        '--battle-preview-overlap': pcsBattleLayout.movePreview.overlap
       }
     },
     '(prefers-reduced-motion: reduce)': { animation: 'none' }
@@ -191,8 +205,15 @@ export const previewSparks = style({
   pointerEvents: 'none',
   animation: `${sparksAppear} 200ms ease-out 300ms both`,
   '@media': {
-    [media.sp]: { width: mobileBattleLayout.movePreview.sparksWidth },
-    '(prefers-reduced-motion: reduce)': { animation: 'none' }
+    [media.sp]: { width: spBattleLayout.movePreview.sparksWidth },
+    [media.tb]: { width: tbBattleLayout.movePreview.sparksWidth },
+    '(prefers-reduced-motion: reduce)': { animation: 'none' },
+    [media.pcs]: {
+      top: pcsBattleLayout.movePreview.sparksTop,
+      left: pcsBattleLayout.movePreview.sparksLeft,
+      width: pcsBattleLayout.movePreview.sparksWidth,
+      aspectRatio: pcsBattleLayout.movePreview.sparksAspectRatio
+    }
   }
 });
 

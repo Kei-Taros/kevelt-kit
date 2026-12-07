@@ -16,7 +16,8 @@ describe('StageSelect', () => {
       'STAGE 01',
       'STAGE 02',
       'STAGE 03',
-      'BACK'
+      'BACK',
+      'RESET'
     ]);
     expect(screen.getByRole('button', { name: 'STAGE 02' })).toHaveAttribute(
       'aria-pressed',
@@ -62,6 +63,7 @@ describe('StageSelect', () => {
 
     expect(onback).toHaveBeenCalledOnce();
   });
+
   test('02と03を無効にした場合、01だけ選択可能となり02と03を操作しても選択や強調表示の処理は呼ばれない', async () => {
     const onselect = vi.fn();
     const onhighlight = vi.fn();

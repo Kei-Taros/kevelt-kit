@@ -167,3 +167,21 @@ test('動画メタデータの取得が遅れた場合、取得後に3秒へシ�
   await expect(hero(page)).toHaveAttribute('data-test-play-start', '3');
   await expectPlaying(page);
 });
+
+test.describe('オープニング', () => {
+  test.use({ viewport: { width: 740, height: 360 }, isMobile: true, hasTouch: true });
+
+  test('横向きで左上のロゴからホームに戻って再読み込みした場合、オープニングの中央にロゴを表示する', async ({
+    page
+  }) => {
+    await page.goto('/about-me');
+    await page.locator('header a[href="/"]').tap();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator('[data-route-transition]')).toHaveCount(0);
+
+    await page.reload();
+    const intro = page.locator('video').filter({ has: page.locator('source[src*="/intro/"]') });
+    await expect(intro).toBeVisible();
+    expect(await intro.boundingBox()).toEqual({ x: 190, y: 0, width: 360, height: 360 });
+  });
+});

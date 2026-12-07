@@ -38,7 +38,12 @@
   onpointercancel={() => (touchPressed = false)}
   onlostpointercapture={() => (touchPressed = false)}
   onpointerenter={(event) => {
-    if (!disabled && event.pointerType !== 'touch' && !window.matchMedia(media.sp).matches) {
+    if (
+      !disabled &&
+      event.pointerType !== 'touch' &&
+      !window.matchMedia(media.sp).matches &&
+      !window.matchMedia(media.tb).matches
+    ) {
       onhighlight?.();
     }
   }}

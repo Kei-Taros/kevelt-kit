@@ -36,7 +36,7 @@
     >
       <defs>
         <clipPath id={traceClipId}>
-          <rect width={logWidth} height={logHeight} rx={styles.mobileTraceClipRadius}></rect>
+          <rect width={logWidth} height={logHeight} class={styles.traceClip}></rect>
         </clipPath>
       </defs>
       <g class={styles.borderTraceGroup}>

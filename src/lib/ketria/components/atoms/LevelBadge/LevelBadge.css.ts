@@ -1,5 +1,7 @@
+import { pcsBattleLayout } from '$lib/ketria/styles/pcsBattleLayout';
 import { createVar, keyframes, style, styleVariants } from '@vanilla-extract/css';
-import { mobileBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { spBattleLayout } from '$lib/ketria/styles/spBattleLayout';
+import { tbBattleLayout } from '$lib/ketria/styles/tbBattleLayout';
 import { media } from '$lib/styles/breakpoints';
 import { elementColors } from '$lib/ketria/styles/elementColors';
 
@@ -34,10 +36,27 @@ export const badge = style({
   textShadow: '0 1px 3px #000, 0 0 6px #fff6',
   '@media': {
     [media.sp]: {
-      width: `var(--battle-landscape-level-badge-width, ${mobileBattleLayout.playerLevel.width})`,
-      borderWidth: mobileBattleLayout.playerLevel.borderWidth,
-      paddingBlockStart: mobileBattleLayout.playerLevel.textOffset,
-      fontSize: mobileBattleLayout.playerLevel.fontSize
+      width: `var(--battle-level-badge-width, ${spBattleLayout.playerLevel.width})`,
+      borderWidth: spBattleLayout.playerLevel.borderWidth,
+      paddingBlockStart: spBattleLayout.playerLevel.textOffset,
+      fontSize: spBattleLayout.playerLevel.fontSize
+    },
+    [media.tb]: {
+      width: `var(--battle-level-badge-width, ${tbBattleLayout.playerLevel.width})`,
+      borderWidth: tbBattleLayout.playerLevel.borderWidth,
+      paddingBlockStart: tbBattleLayout.playerLevel.textOffset,
+      fontSize: tbBattleLayout.playerLevel.fontSize
+    },
+    [`${media.tb} and (orientation: landscape)`]: {
+      fontSize: tbBattleLayout.playerLevel.landscapeFontSize
+    },
+    [media.pcs]: {
+      width: pcsBattleLayout.playerLevel.width,
+      aspectRatio: pcsBattleLayout.playerLevel.aspectRatio,
+      borderRadius: pcsBattleLayout.playerLevel.borderRadius,
+      fontSize: pcsBattleLayout.playerLevel.fontSize,
+      letterSpacing: pcsBattleLayout.playerLevel.letterSpacing,
+      lineHeight: pcsBattleLayout.playerLevel.lineHeight
     }
   }
 });
@@ -64,5 +83,6 @@ export const levelZero = style({
 export const digit = style({
   display: 'inline-block',
   width: '1ch',
-  textAlign: 'center'
+  textAlign: 'center',
+  '@media': { [media.pcs]: { width: pcsBattleLayout.playerLevel.digitWidth } }
 });
