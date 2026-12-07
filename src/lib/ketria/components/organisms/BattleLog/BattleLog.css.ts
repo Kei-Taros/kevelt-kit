@@ -19,7 +19,8 @@ const orbitBorder = keyframes({
 
 export const panel = style({
   position: 'absolute',
-  bottom: 'max(calc(32% - min(15.6cqw, 27dvh)), calc(64px + env(safe-area-inset-bottom)))',
+  bottom:
+    'max(calc(32% - var(--desktop-button-width, min(15.6cqw, 27dvh))), var(--desktop-controls-bottom, calc(64px + env(safe-area-inset-bottom))))',
   left: 'max(3.5%, env(safe-area-inset-left))',
   zIndex: 2,
   display: 'flex',

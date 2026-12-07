@@ -50,6 +50,13 @@ export const arena = style({
   background: '#000',
   color: '#f5f5f2',
   containerType: 'inline-size',
+  vars: {
+    '--desktop-hp-button-gap': '72px',
+    '--desktop-hp-space': 'calc(108px + 0.7cqw + var(--desktop-hp-button-gap))',
+    '--desktop-controls-bottom': 'calc(min(64px, 8dvh) + env(safe-area-inset-bottom))',
+    '--desktop-button-width':
+      'min(15.6cqw, 27dvh, max(32px, calc(52dvh - var(--desktop-hp-space) - var(--desktop-controls-bottom))))'
+  },
   '@media': {
     [touchLandscape]: { display: 'none' },
     [media.sp]: {
@@ -277,10 +284,13 @@ export const health = style({
   }
 });
 
+const desktopControlsTop =
+  'max(calc(48% + var(--desktop-hp-space)), min(68%, calc(100% - var(--desktop-button-width) - var(--desktop-controls-bottom))))';
+
 export const playerHealth = style({
   left: 400,
   top: 'auto',
-  bottom: 'max(350px, env(safe-area-inset-bottom))',
+  bottom: `calc(100% - ${desktopControlsTop} + var(--desktop-hp-button-gap))`,
   '@media': {
     [media.sp]: {
       left: spBattleLayout.hp.playerLeft,
@@ -301,14 +311,17 @@ export const playerHealth = style({
 
 export const playerStoneEffectBadge = style({
   position: 'absolute',
-  top: '60%',
+  top: 0,
   left: 'calc(100% + 14px)',
-  transform: 'translateY(-50%)',
   '@media': {
     [media.sp]: {
+      top: '60%',
+      transform: 'translateY(-50%)',
       left: `calc(100% + ${spBattleLayout.stoneBadge.playerGap}px)`
     },
     [media.tb]: {
+      top: '60%',
+      transform: 'translateY(-50%)',
       left: `calc(100% + ${tbBattleLayout.stoneBadge.playerGap}px)`,
       translate: `${tbBattleLayout.stoneBadge.playerOffsetX}px ${tbBattleLayout.stoneBadge.playerOffsetY}px`
     },
@@ -380,7 +393,7 @@ export const enemyHealth = style({
 
 export const attributes = style({
   position: 'absolute',
-  top: 'min(68%, calc(100% - min(15.6cqw, 27dvh) - 64px - env(safe-area-inset-bottom)))',
+  top: desktopControlsTop,
   left: '50%',
   transform: 'translateX(-50%)',
   '@media': {
