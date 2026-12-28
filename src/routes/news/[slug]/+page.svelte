@@ -93,7 +93,7 @@
 
       <div bind:this={contentElement} class={styles.content}>
         {#if data.component}
-          {@const NewsComponent = data.component}
+          {const NewsComponent = $derived(data.component)}
           <NewsComponent />
         {/if}
       </div>
