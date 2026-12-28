@@ -94,7 +94,7 @@
         ></path>
       </clipPath>
       {#each ['near', 'far'] as depth (depth)}
-        {@const above = (depth === 'near') === Boolean(ring.frontAbove)}
+        {const above = $derived((depth === 'near') === Boolean(ring.frontAbove))}
         <linearGradient
           id={`${id}-${index}-${depth}-fade`}
           gradientUnits="userSpaceOnUse"
